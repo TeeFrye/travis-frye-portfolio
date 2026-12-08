@@ -356,208 +356,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "mj-custom-clubs",
-    title: "MJ Custom Clubs",
-    tag: "Client Project",
-    summary:
-      "A friend was opening a custom golf club fitting shop and was stuck standing up a site himself. I built the site to his design and had it live two months before the doors opened, early enough to help him bring manufacturers like Mizuno and TaylorMade on board.",
-    shareSummary:
-      "A friend's golf fitting shop, online two months before opening day. The site helped him land manufacturers like Mizuno and TaylorMade.",
-    url: "https://mjcustomclubs.com/",
-    linkLabel: "View live site",
-    caseStudy: {
-      lede:
-        "A friend was striking out on his own, opening a custom golf club fitting shop in November 2026, and was stuck trying to stand up a site himself. He drove the design and layout; I built and launched it two months before opening day so he could focus on the shop, and the site ended up helping him land equipment manufacturers for his lineup.",
-      facts: [
-        { label: "Role", value: "Builder and launch owner" },
-        { label: "Client", value: "MJ Custom Clubs, Indianapolis" },
-        { label: "Built with", value: "Claude Code · Next.js · Tailwind CSS · Vercel" },
-        { label: "Status", value: "Full site live; shop soft-opens November 2026" },
-      ],
-      brief: {
-        headline:
-          "A friend's golf fitting shop, online two months before opening day. The site gave him credibility with manufacturers like Mizuno and TaylorMade before the doors opened.",
-        stats: [
-          { value: "2 months", label: "online before the shop opened its doors" },
-          { value: "5 pages", label: "full site with services, pricing, and a Founders Club offer" },
-          { value: "Mizuno, TaylorMade", label: "among the manufacturers he pitched with the site behind him" },
-        ],
-        problem:
-          "He was opening his own shop and stuck standing up a site himself. With no storefront yet, he needed to look real to customers and to the brands he wanted to carry.",
-        solution:
-          "He owned the design and content; I owned the build and launch. A coming-soon page went live first, with the full site built underneath and switched on ahead of opening.",
-        impact:
-          "He told me the site helped him move quicker with manufacturers, and golfers could find the shop and ask about the Founders Club before opening day.",
-        flow: [
-          { label: "His direction", detail: "Design, layout, and content decided by the owner" },
-          { label: "My build", detail: "Next.js site, domain, search setup, link previews, analytics" },
-          { label: "Coming-soon page", detail: "Live two months early, so the shop was findable" },
-          { label: "Full site", detail: "Services and pricing switched on ahead of opening" },
-        ],
-        image: {
-          src: "/images/mj-custom-clubs-home.jpg",
-          alt: "The MJ Custom Clubs homepage: a dark, neon pink and cyan design with the MJ logo, a Founders Club Now Enrolling badge, the headline Fit it. Build it. Play it., and Book a Fitting and Explore Services buttons.",
-          width: 1920,
-          height: 1200,
-          heading: "The live site",
-          caption: "The homepage at mjcustomclubs.com. Design and content by the owner; build and launch by me.",
-        },
-        highlights: [
-          { title: "Clear lines of ownership", detail: "He decided how the business should look and sound. I turned that into a working site. He never had to think about code, and I never had to guess at his brand." },
-          { title: "Ship something useful early", detail: "The coming-soon page went live first and started working for him while the full site was still being built." },
-          { title: "A handoff he can run", detail: "A plain-language README maps \"what you want to change\" to the file it lives in, with how to preview a change and roll back a bad deploy." },
-        ],
-        skills: ["Stakeholder management", "Clear ownership", "Launch planning", "Next.js & Vercel", "Search & analytics setup", "Documentation & handoff"],
-      },
-      sections: [
-        {
-          heading: "The ask",
-          paragraphs: [
-            "He needed a credible web presence before opening day: something customers could find now, plus a full site with services and pricing ready the moment the doors opened.",
-          ],
-        },
-        {
-          heading: "Who owned what",
-          paragraphs: [
-            "The design, layout, and content were his. He decided how the site should look, how the pages flowed, and what it should say. My job was to turn that direction into a working site: execution, build, and launch.",
-            "Keeping that line clear meant he never had to think about code, and I never had to guess what his brand should be. The site reflects how he wants his customers to see the business.",
-          ],
-        },
-        {
-          heading: "What I shipped",
-          items: [
-            { label: "Coming-soon gate", detail: "Live at mjcustomclubs.com two months ahead of opening, so the business was findable and credible long before the doors opened." },
-            { label: "The full site", detail: "Home, About, Services, Pricing, and Contact pages, with fitting packages and a Founders Club offer. Built underneath the gate, then switched on ahead of the soft opening." },
-            { label: "Launch basics", detail: "Custom domain, search engine setup so the shop shows up on Google, social media link previews, and web analytics." },
-            { label: "A handoff he can maintain", detail: "A plain-language README that maps \"what you want to change\" to the file it lives in, plus how to preview a change and roll back a bad deploy." },
-          ],
-        },
-        {
-          heading: "The impact",
-          paragraphs: [
-            "Having the site live two months before the physical store opened its doors mattered more than either of us expected. While he was pitching equipment manufacturers to carry their lines, including Mizuno, TaylorMade, and others, the site gave him another layer of proof that the business was real and serious.",
-            "He told me it helped him move quicker with those manufacturers. A new shop with no storefront yet is an easier yes when there's a polished, professional site to point to.",
-            "It also built early demand. During the coming-soon stretch, golfers could already find the shop, see the Founders Club offer, and reach out about it before opening day. He said that early interest was crucial during the startup phase.",
-          ],
-          callout:
-            "The site was working before the doors opened: earning credibility with the brands he needed on his shelves, and building a list of Founders Club prospects.",
-        },
-        {
-          heading: "What's next",
-          paragraphs: [
-            "Launch was the starting line, not the finish. He wants to grow the site iteratively alongside the business, adding features as the shop's needs become clear instead of guessing at everything up front.",
-            "Online booking and fitting scheduling are next in the works, with more to follow. I'm staying on to support him as the shop scales: shipping in small steps, learning from how customers actually use the site, and building what earns its place.",
-          ],
-        },
-        {
-          heading: "Why it matters",
-          paragraphs: [
-            "It's a small project with a real customer, a hard date, and someone else's business on the line. The same skills I use at work applied here: get clear on who decides what, ship something useful early, leave the owner able to run day-to-day changes himself, and keep iterating as the business grows.",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "travis-101",
-    title: "Travis 101",
-    tag: "Personal Project · Built with Claude",
-    summary:
-      "A personal operating manual built from my own Kolbe A and DISC assessment results. It shows teammates and managers how I take action, how I communicate, where I thrive, and where my blind spots are, with what to do about each.",
-    shareSummary:
-      "How I work, built from my own Kolbe A and DISC results: strengths, blind spots, and how to get the best from me.",
-    url: "https://teefrye.github.io/Working-with-Travis-101/",
-    linkLabel: "Open Travis 101",
-    caseStudy: {
-      lede:
-        "A personal operating manual for teammates, managers, and collaborators. It's built from Kolbe A and DISC assessments I've taken, and it explains how I take action, how I communicate, where I thrive, and where I have blind spots. If you're deciding whether to work with me, it's the shortcut.",
-      facts: [
-        { label: "Role", value: "Author and builder" },
-        { label: "Timeline", value: "March 2026, updated May 2026" },
-        { label: "Built with", value: "Claude · React · GitHub Pages" },
-        { label: "Based on", value: "My Kolbe A Index and DISC assessment results" },
-      ],
-      brief: {
-        headline:
-          "A user manual for working with me, built from my Kolbe A and DISC results: how I work, where I have blind spots, and what I do about each.",
-        stats: [
-          { value: "8", label: "Kolbe Follow Thru, my strongest mode: systems and seeing things through" },
-          { value: "S", label: "DISC Supporter: steady, consistent, and a close listener" },
-          { value: "0", label: "lines of code written by hand. Built entirely through conversation with Claude." },
-        ],
-        problem:
-          "Self-awareness is easy to claim in an interview and hard to show. New teammates usually learn how someone works the slow way.",
-        solution:
-          "A published manual from my assessment results, with tabs for projects, feedback, disagreement, and meetings, plus a decoder for what my behaviors actually mean.",
-        impact:
-          "Anyone deciding whether to work with me gets the shortcut. The repo shares the starting prompt, so anyone can build their own.",
-        bars: {
-          title: "My Kolbe A results",
-          max: 10,
-          rows: [
-            { label: "Follow Thru", value: 8, note: "Builds systems, establishes order, sees things through" },
-            { label: "Fact Finder", value: 7, note: "Gathers context before acting, to move with confidence" },
-            { label: "Implementor", value: 3, note: "Works in ideas and frameworks, not physical prototypes" },
-            { label: "Quick Start", value: 2, note: "Prefers a plan over a pivot" },
-          ],
-        },
-        image: {
-          src: "/images/travis-101-cover.jpg",
-          alt: "The Travis 101 cover: a deep blue page with the name Travis in large serif type, the line Fact Finder. Follow-Thru. Supporter. A field guide to working with Travis., a Begin button, and a note that it's a 3 minute read.",
-          width: 1920,
-          height: 1200,
-          heading: "The live guide",
-          caption: "The cover of Travis 101. It's a three-minute, slide-style read.",
-        },
-        highlightsTitle: "Inside the manual",
-        highlights: [
-          { title: "Blind spots, with antidotes", detail: "I can overcommit to keep things smooth, so I say \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
-          { title: "The Decoder", detail: "Quiet in a meeting means I'm processing, not checked out. The real thinking comes out in a 1:1 afterward." },
-          { title: "Send me pre-reads", detail: "I'll arrive having done the homework. Give me a complex, under-documented problem and I'll build the system that solves it." },
-        ],
-        skills: ["Self-awareness", "Clear communication", "AI-assisted development", "Prompt design", "Publishing on GitHub Pages"],
-      },
-      sections: [
-        {
-          heading: "My results",
-          paragraphs: [
-            "Kolbe measures natural instincts: how a person takes action, not personality or intelligence. DISC measures how a person communicates and responds to their environment. Together they explain a lot about how I work.",
-          ],
-          table: {
-            columns: ["Result", "What it means in practice"],
-            rows: [
-              ["Kolbe Follow Thru 8", "My strongest mode. I build systems, establish order, and see things through."],
-              ["Kolbe Fact Finder 7", "I gather context before acting, not to stall, but to move with confidence."],
-              ["Kolbe Implementor 3", "I work in ideas, systems, and frameworks rather than physical prototypes."],
-              ["Kolbe Quick Start 2", "I prefer a plan over a pivot. Constant improvisation drains me."],
-              ["DISC Supporter (S)", "I build trust through consistency, listen closely, and keep a team steady under pressure."],
-            ],
-          },
-        },
-        {
-          heading: "What's inside",
-          items: [
-            { label: "Strengths", detail: "Follow Thru 8 plus DISC S is a rare combination: I care about the quality of the relationship and the quality of the deliverable." },
-            { label: "Blind spots, with antidotes", detail: "Each strength has a shadow. I can overcommit to keep things smooth, so the antidote is \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
-            { label: "A user manual", detail: "Tabs for projects, feedback, disagreement, and meetings. For example: send me pre-reads, and I'll arrive having done the homework." },
-            { label: "The Decoder", detail: "Common behaviors and what they actually mean. Quiet in a meeting means I'm processing, not checked out, and the real thinking comes out in a 1:1 afterward." },
-            { label: "Cheat sheet", detail: "What energizes me and what drains me, on one screen." },
-          ],
-        },
-        {
-          heading: "Why I built it",
-          paragraphs: [
-            "Two honest reasons: to get comfortable with AI-assisted development, and to get back into GitHub and shipping something to the web. I built it entirely through conversation with Claude, with no manual coding, and published it on GitHub Pages. The repo shares the starting prompt so anyone can build their own.",
-            "Self-awareness is easy to claim in an interview and hard to show. This puts my strengths and blind spots in writing, along with what I do about each one.",
-          ],
-          calloutLabel: "The short version",
-          callout:
-            "Give me a complex, under-documented problem and the context around it. I'll build the system that solves it and see it through.",
-        },
-      ],
-    },
-  },
-  {
     slug: "hoops-index",
     title: "Hoops Index",
     tag: "Personal Project · Mobile App",
@@ -680,6 +478,208 @@ export const projects: Project[] = [
             { label: "AI drill generator, done safely", detail: "Back behind a small server so the key stays private." },
             { label: "Shared plans", detail: "Cloud sync so plans follow you across devices and assistant coaches see the same practice." },
             { label: "App stores", detail: "Google Play first (low cost), then the App Store." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "travis-101",
+    title: "Travis 101",
+    tag: "Personal Project · Built with Claude",
+    summary:
+      "A personal operating manual built from my own Kolbe A and DISC assessment results. It shows teammates and managers how I take action, how I communicate, where I thrive, and where my blind spots are, with what to do about each.",
+    shareSummary:
+      "How I work, built from my own Kolbe A and DISC results: strengths, blind spots, and how to get the best from me.",
+    url: "https://teefrye.github.io/Working-with-Travis-101/",
+    linkLabel: "Open Travis 101",
+    caseStudy: {
+      lede:
+        "A personal operating manual for teammates, managers, and collaborators. It's built from Kolbe A and DISC assessments I've taken, and it explains how I take action, how I communicate, where I thrive, and where I have blind spots. If you're deciding whether to work with me, it's the shortcut.",
+      facts: [
+        { label: "Role", value: "Author and builder" },
+        { label: "Timeline", value: "March 2026, updated May 2026" },
+        { label: "Built with", value: "Claude · React · GitHub Pages" },
+        { label: "Based on", value: "My Kolbe A Index and DISC assessment results" },
+      ],
+      brief: {
+        headline:
+          "A user manual for working with me, built from my Kolbe A and DISC results: how I work, where I have blind spots, and what I do about each.",
+        stats: [
+          { value: "8", label: "Kolbe Follow Thru, my strongest mode: systems and seeing things through" },
+          { value: "S", label: "DISC Supporter: steady, consistent, and a close listener" },
+          { value: "0", label: "lines of code written by hand. Built entirely through conversation with Claude." },
+        ],
+        problem:
+          "Self-awareness is easy to claim in an interview and hard to show. New teammates usually learn how someone works the slow way.",
+        solution:
+          "A published manual from my assessment results, with tabs for projects, feedback, disagreement, and meetings, plus a decoder for what my behaviors actually mean.",
+        impact:
+          "Anyone deciding whether to work with me gets the shortcut. The repo shares the starting prompt, so anyone can build their own.",
+        bars: {
+          title: "My Kolbe A results",
+          max: 10,
+          rows: [
+            { label: "Follow Thru", value: 8, note: "Builds systems, establishes order, sees things through" },
+            { label: "Fact Finder", value: 7, note: "Gathers context before acting, to move with confidence" },
+            { label: "Implementor", value: 3, note: "Works in ideas and frameworks, not physical prototypes" },
+            { label: "Quick Start", value: 2, note: "Prefers a plan over a pivot" },
+          ],
+        },
+        image: {
+          src: "/images/travis-101-cover.jpg",
+          alt: "The Travis 101 cover: a deep blue page with the name Travis in large serif type, the line Fact Finder. Follow-Thru. Supporter. A field guide to working with Travis., a Begin button, and a note that it's a 3 minute read.",
+          width: 1920,
+          height: 1200,
+          heading: "The live guide",
+          caption: "The cover of Travis 101. It's a three-minute, slide-style read.",
+        },
+        highlightsTitle: "Inside the manual",
+        highlights: [
+          { title: "Blind spots, with antidotes", detail: "I can overcommit to keep things smooth, so I say \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
+          { title: "The Decoder", detail: "Quiet in a meeting means I'm processing, not checked out. The real thinking comes out in a 1:1 afterward." },
+          { title: "Send me pre-reads", detail: "I'll arrive having done the homework. Give me a complex, under-documented problem and I'll build the system that solves it." },
+        ],
+        skills: ["Self-awareness", "Clear communication", "AI-assisted development", "Prompt design", "Publishing on GitHub Pages"],
+      },
+      sections: [
+        {
+          heading: "My results",
+          paragraphs: [
+            "Kolbe measures natural instincts: how a person takes action, not personality or intelligence. DISC measures how a person communicates and responds to their environment. Together they explain a lot about how I work.",
+          ],
+          table: {
+            columns: ["Result", "What it means in practice"],
+            rows: [
+              ["Kolbe Follow Thru 8", "My strongest mode. I build systems, establish order, and see things through."],
+              ["Kolbe Fact Finder 7", "I gather context before acting, not to stall, but to move with confidence."],
+              ["Kolbe Implementor 3", "I work in ideas, systems, and frameworks rather than physical prototypes."],
+              ["Kolbe Quick Start 2", "I prefer a plan over a pivot. Constant improvisation drains me."],
+              ["DISC Supporter (S)", "I build trust through consistency, listen closely, and keep a team steady under pressure."],
+            ],
+          },
+        },
+        {
+          heading: "What's inside",
+          items: [
+            { label: "Strengths", detail: "Follow Thru 8 plus DISC S is a rare combination: I care about the quality of the relationship and the quality of the deliverable." },
+            { label: "Blind spots, with antidotes", detail: "Each strength has a shadow. I can overcommit to keep things smooth, so the antidote is \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
+            { label: "A user manual", detail: "Tabs for projects, feedback, disagreement, and meetings. For example: send me pre-reads, and I'll arrive having done the homework." },
+            { label: "The Decoder", detail: "Common behaviors and what they actually mean. Quiet in a meeting means I'm processing, not checked out, and the real thinking comes out in a 1:1 afterward." },
+            { label: "Cheat sheet", detail: "What energizes me and what drains me, on one screen." },
+          ],
+        },
+        {
+          heading: "Why I built it",
+          paragraphs: [
+            "Two honest reasons: to get comfortable with AI-assisted development, and to get back into GitHub and shipping something to the web. I built it entirely through conversation with Claude, with no manual coding, and published it on GitHub Pages. The repo shares the starting prompt so anyone can build their own.",
+            "Self-awareness is easy to claim in an interview and hard to show. This puts my strengths and blind spots in writing, along with what I do about each one.",
+          ],
+          calloutLabel: "The short version",
+          callout:
+            "Give me a complex, under-documented problem and the context around it. I'll build the system that solves it and see it through.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "mj-custom-clubs",
+    title: "MJ Custom Clubs",
+    tag: "Client Project",
+    summary:
+      "A friend was opening a custom golf club fitting shop and was stuck standing up a site himself. I built the site to his design and had it live two months before the doors opened, early enough to help him bring manufacturers like Mizuno and TaylorMade on board.",
+    shareSummary:
+      "A friend's golf fitting shop, online two months before opening day. The site helped him land manufacturers like Mizuno and TaylorMade.",
+    url: "https://mjcustomclubs.com/",
+    linkLabel: "View live site",
+    caseStudy: {
+      lede:
+        "A friend was striking out on his own, opening a custom golf club fitting shop in November 2026, and was stuck trying to stand up a site himself. He drove the design and layout; I built and launched it two months before opening day so he could focus on the shop, and the site ended up helping him land equipment manufacturers for his lineup.",
+      facts: [
+        { label: "Role", value: "Builder and launch owner" },
+        { label: "Client", value: "MJ Custom Clubs, Indianapolis" },
+        { label: "Built with", value: "Claude Code · Next.js · Tailwind CSS · Vercel" },
+        { label: "Status", value: "Full site live; shop soft-opens November 2026" },
+      ],
+      brief: {
+        headline:
+          "A friend's golf fitting shop, online two months before opening day. The site gave him credibility with manufacturers like Mizuno and TaylorMade before the doors opened.",
+        stats: [
+          { value: "2 months", label: "online before the shop opened its doors" },
+          { value: "5 pages", label: "full site with services, pricing, and a Founders Club offer" },
+          { value: "Mizuno, TaylorMade", label: "among the manufacturers he pitched with the site behind him" },
+        ],
+        problem:
+          "He was opening his own shop and stuck standing up a site himself. With no storefront yet, he needed to look real to customers and to the brands he wanted to carry.",
+        solution:
+          "He owned the design and content; I owned the build and launch. A coming-soon page went live first, with the full site built underneath and switched on ahead of opening.",
+        impact:
+          "He told me the site helped him move quicker with manufacturers, and golfers could find the shop and ask about the Founders Club before opening day.",
+        flow: [
+          { label: "His direction", detail: "Design, layout, and content decided by the owner" },
+          { label: "My build", detail: "Next.js site, domain, search setup, link previews, analytics" },
+          { label: "Coming-soon page", detail: "Live two months early, so the shop was findable" },
+          { label: "Full site", detail: "Services and pricing switched on ahead of opening" },
+        ],
+        image: {
+          src: "/images/mj-custom-clubs-home.jpg",
+          alt: "The MJ Custom Clubs homepage: a dark, neon pink and cyan design with the MJ logo, a Founders Club Now Enrolling badge, the headline Fit it. Build it. Play it., and Book a Fitting and Explore Services buttons.",
+          width: 1920,
+          height: 1200,
+          heading: "The live site",
+          caption: "The homepage at mjcustomclubs.com. Design and content by the owner; build and launch by me.",
+        },
+        highlights: [
+          { title: "Clear lines of ownership", detail: "He decided how the business should look and sound. I turned that into a working site. He never had to think about code, and I never had to guess at his brand." },
+          { title: "Ship something useful early", detail: "The coming-soon page went live first and started working for him while the full site was still being built." },
+          { title: "A handoff he can run", detail: "A plain-language README maps \"what you want to change\" to the file it lives in, with how to preview a change and roll back a bad deploy." },
+        ],
+        skills: ["Stakeholder management", "Clear ownership", "Launch planning", "Next.js & Vercel", "Search & analytics setup", "Documentation & handoff"],
+      },
+      sections: [
+        {
+          heading: "The ask",
+          paragraphs: [
+            "He needed a credible web presence before opening day: something customers could find now, plus a full site with services and pricing ready the moment the doors opened.",
+          ],
+        },
+        {
+          heading: "Who owned what",
+          paragraphs: [
+            "The design, layout, and content were his. He decided how the site should look, how the pages flowed, and what it should say. My job was to turn that direction into a working site: execution, build, and launch.",
+            "Keeping that line clear meant he never had to think about code, and I never had to guess what his brand should be. The site reflects how he wants his customers to see the business.",
+          ],
+        },
+        {
+          heading: "What I shipped",
+          items: [
+            { label: "Coming-soon gate", detail: "Live at mjcustomclubs.com two months ahead of opening, so the business was findable and credible long before the doors opened." },
+            { label: "The full site", detail: "Home, About, Services, Pricing, and Contact pages, with fitting packages and a Founders Club offer. Built underneath the gate, then switched on ahead of the soft opening." },
+            { label: "Launch basics", detail: "Custom domain, search engine setup so the shop shows up on Google, social media link previews, and web analytics." },
+            { label: "A handoff he can maintain", detail: "A plain-language README that maps \"what you want to change\" to the file it lives in, plus how to preview a change and roll back a bad deploy." },
+          ],
+        },
+        {
+          heading: "The impact",
+          paragraphs: [
+            "Having the site live two months before the physical store opened its doors mattered more than either of us expected. While he was pitching equipment manufacturers to carry their lines, including Mizuno, TaylorMade, and others, the site gave him another layer of proof that the business was real and serious.",
+            "He told me it helped him move quicker with those manufacturers. A new shop with no storefront yet is an easier yes when there's a polished, professional site to point to.",
+            "It also built early demand. During the coming-soon stretch, golfers could already find the shop, see the Founders Club offer, and reach out about it before opening day. He said that early interest was crucial during the startup phase.",
+          ],
+          callout:
+            "The site was working before the doors opened: earning credibility with the brands he needed on his shelves, and building a list of Founders Club prospects.",
+        },
+        {
+          heading: "What's next",
+          paragraphs: [
+            "Launch was the starting line, not the finish. He wants to grow the site iteratively alongside the business, adding features as the shop's needs become clear instead of guessing at everything up front.",
+            "Online booking and fitting scheduling are next in the works, with more to follow. I'm staying on to support him as the shop scales: shipping in small steps, learning from how customers actually use the site, and building what earns its place.",
+          ],
+        },
+        {
+          heading: "Why it matters",
+          paragraphs: [
+            "It's a small project with a real customer, a hard date, and someone else's business on the line. The same skills I use at work applied here: get clear on who decides what, ship something useful early, leave the owner able to run day-to-day changes himself, and keep iterating as the business grows.",
           ],
         },
       ],
