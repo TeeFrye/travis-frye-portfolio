@@ -1,7 +1,7 @@
 import { profile } from "@/lib/data";
 import { ogSize, renderOgCard } from "@/lib/og-card";
 
-export const alt = `${profile.name}, Product & Program Manager`;
+export const alt = `${profile.name}, Product Manager`;
 export const size = ogSize;
 export const contentType = "image/png";
 

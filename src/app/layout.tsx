@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Travis Frye — Product & Program Manager",
+  title: "Travis Frye — Product Manager",
   description:
     "Travis Frye is a product manager with 10+ years shipping software. Case studies, results, and resume.",
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "Travis Frye — Product & Program Manager",
+    title: "Travis Frye — Product Manager",
     description:
       "Product manager with 10+ years shipping software. I turn messy problems into products customers actually use.",
     type: "website",
