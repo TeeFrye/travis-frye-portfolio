@@ -13,12 +13,13 @@ export const profile = {
   proof: [
     { value: "$1M+", label: "new enterprise revenue from privacy and compliance settings", source: "Cisco Webex Events" },
     { value: "94%", label: "adoption of AI captions and translations in 6 months", source: "Cisco Webex Events" },
-    { value: "50%", label: "faster release communications", source: "Lantern" },
+    { value: "$600K+", label: "first-year sales from a new direct payment flow", source: "Cisco Webex Events" },
   ],
   bio: [
-    "I've spent over a decade in product, program, and project roles, and the thread through all of it is delivery: turning messy, ambiguous problems into shipped work and making sure teams have what they need to move fast.",
-    "I started out adjusting auto and disability insurance claims, and I've since delivered in optometry operations, health analytics, specialty care, live events, and now agtech at IntelinAir. Every move meant learning a new domain quickly. I dig into the customer, the data, and the people who know the space, and I get productive fast. A new industry doesn't slow me down.",
-    "I'm a servant leader at heart. I absorb operational overhead so teams can focus on building. That means running Agile without the bloat, consolidating tools, and turning complex work into clear KPIs leadership can actually decide on.",
+    "I'm a product manager who starts with the problem, not the feature. I talk to customers, look at the data, and get clear on what's worth solving before anything gets built. Then I measure whether it worked.",
+    "At Cisco Webex Events, that meant privacy and compliance settings that unlocked $1M+ in new enterprise revenue, a direct payment flow that brought in $600K+ in its first year, and AI captions and translations that reached 94% adoption in six months.",
+    "I started out adjusting auto and disability insurance claims, and I've since worked in optometry operations, health analytics, specialty care, live events, and now agtech at IntelinAir. Every move meant learning a new domain quickly. I dig into the customer, the data, and the people who know the space, and I get productive fast.",
+    "I came up through project and program management, so I also know how to get a roadmap shipped: clear priorities, Agile without the bloat, and KPIs leadership can actually decide on.",
     "I also like building things myself. Using AI tools, I built this site, a full website for a friend launching his own business, and an AI agent that sends my family a schedule briefing every Sunday morning. Outside of work, I'm a dad to three kids, which keeps me busy and humble, and when I can sneak away, you'll find me on a golf course chasing a better round than my last one. ⛳",
   ],
 };
