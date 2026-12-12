@@ -86,7 +86,7 @@ export const featuredExperience: ExperienceEntry[] = [
     location: "Indianapolis, IN",
     years: "2017 – 2021",
     blurb:
-      "A Health Intelligence Platform that provides actionable insights and direction from real health data.",
+      "Health intelligence platform that turns real health data into actionable insights.",
     roles: [
       { title: "Product Manager", years: "2020 – 2021" },
       { title: "Program Manager", years: "2019 – 2020" },
@@ -99,10 +99,20 @@ export const featuredExperience: ExperienceEntry[] = [
   },
 ];
 
-export const earlierCareer = [
+export const earlierCareer: { company: string; title: string; years: string; detail?: string }[] = [
   { company: "EyeCare Prime (CooperVision)", title: "Project Manager / Project Coordinator / Client Success Manager", years: "2014 – 2017" },
-  { company: "Hartford Insurance Group", title: "Disability Claims Adjudicator (STD+LTD)", years: "2012 – 2014" },
-  { company: "State Farm Insurance", title: "Auto Claims Adjuster (Complex Auto)", years: "2011 – 2012" },
+  {
+    company: "Hartford Insurance Group",
+    title: "Disability Claims Adjudicator (STD+LTD)",
+    years: "2012 – 2014",
+    detail: "Adjudicated short- and long-term disability (STD/LTD) claims, deciding benefit eligibility.",
+  },
+  {
+    company: "State Farm Insurance",
+    title: "Auto Claims Adjuster (Complex Auto)",
+    years: "2011 – 2012",
+    detail: "Investigated complex auto claims and decided liability.",
+  },
 ];
 
 export const education = [

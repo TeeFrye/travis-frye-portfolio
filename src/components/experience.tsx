@@ -48,11 +48,14 @@ export function Experience() {
         </h3>
         <ul className="mt-3 space-y-2 text-sm text-muted">
           {earlierCareer.map((role) => (
-            <li key={role.company} className="flex flex-wrap justify-between gap-x-4">
-              <span>
-                <span className="text-foreground/80">{role.company}</span> — {role.title}
-              </span>
-              <span>{role.years}</span>
+            <li key={role.company}>
+              <div className="flex flex-wrap justify-between gap-x-4">
+                <span>
+                  <span className="text-foreground/80">{role.company}</span> — {role.title}
+                </span>
+                <span>{role.years}</span>
+              </div>
+              {role.detail && <p className="mt-0.5 text-xs">{role.detail}</p>}
             </li>
           ))}
         </ul>
