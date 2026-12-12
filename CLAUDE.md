@@ -6,12 +6,12 @@
 
 ## Purpose and audience
 
-This is Travis Frye's job-search portfolio. The readers are hiring managers and recruiters for product, program, and delivery roles. Every change should help them see his skills quickly and give him a chance: lead with outcomes, concrete numbers, and real customers. If a change doesn't serve that, question it.
+This is Travis Frye's job-search portfolio. The readers are hiring managers and recruiters for product manager roles, especially AI product roles. Lead with shipped AI product work and outcomes. Every change should help them see his skills quickly and give him a chance: lead with outcomes, concrete numbers, and real customers. If a change doesn't serve that, question it.
 
 ## Where things live
 
 - **Live site:** https://www.travisfrye.dev (the bare `travisfrye.dev` redirects to `www`; `travis-frye-portfolio.vercel.app` also still serves it). Every push to `main` deploys to production on Vercel. The canonical URL is `siteUrl` in `src/lib/data.ts`, used by metadata, the sitemap, and robots.
-- **Content:** nearly all copy is in `src/lib/data.ts` (profile, experience, skills, projects, build process). Prefer editing data over components.
+- **Content:** nearly all copy is in `src/lib/data.ts` (profile, experience, skills, projects). Prefer editing data over components.
 - **Case studies:** `projects[].caseStudy.sections[]` render in `src/app/projects/[slug]/page.tsx`. A section can have `paragraphs`, `items`, `table`, `image` (`src`, `alt`, `width`, `height`, optional `caption`), and `callout` (labeled "Problem statement" unless `calloutLabel` is set).
 - **Resume PDF:** `public/TravisFryeResume.pdf` should match the experience in `data.ts`. The phone number was removed on purpose; don't add it back.
 - **Related repo:** the Family Week Ahead case study describes [TeeFrye/family-week-ahead](https://github.com/TeeFrye/family-week-ahead). Its live results come from the Sunday "Week Ahead" emails, so check those when updating its numbers.
@@ -21,6 +21,7 @@ This is Travis Frye's job-search portfolio. The readers are hiring managers and 
 - Plain language, first person, short sentences. Name real tools and real numbers; avoid jargon and hype.
 - Case-study copy avoids em dashes; use commas, colons, or periods.
 - Never invent metrics, outcomes, or quotes. If a number is missing, ask Travis.
+- Credit accurately. For Intelinair work, the data science and analytics team built the models; Travis owns production launch, user experience, and AI assistant integration. Never imply he built a model.
 - Keep case studies current: when something ships or results come in, update status, results, and "what's next" together so the page never reads as stale.
 
 ## Privacy

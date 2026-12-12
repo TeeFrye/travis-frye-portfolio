@@ -1,4 +1,18 @@
+import Link from "next/link";
 import { profile, education, skillGroups } from "@/lib/data";
+
+/** Renders [text](/path) as a link. */
+function WithLinks({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!match) return part;
+    return (
+      <Link key={i} href={match[2]} className="font-medium text-accent underline-offset-4 hover:underline">
+        {match[1]}
+      </Link>
+    );
+  });
+}
 
 export function About() {
   return (
@@ -10,7 +24,9 @@ export function About() {
         <div className="sm:col-span-3">
           <div className="space-y-4 text-base leading-relaxed text-foreground/90">
             {profile.bio.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <WithLinks text={paragraph} />
+              </p>
             ))}
           </div>
 

@@ -4,8 +4,8 @@ import { PuttingGreen } from "@/components/putting-green";
 
 export function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-5xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
-      <div className="flex flex-col-reverse items-center gap-10 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
+    <section id="top" className="mx-auto max-w-5xl px-6 pt-8 pb-20 sm:pt-24 sm:pb-28">
+      <div className="flex flex-col-reverse items-center gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
         <div className="max-w-xl text-center sm:text-left">
           <p className="mb-3 text-sm font-medium text-accent">
             {profile.eyebrow} · {profile.location}
@@ -32,20 +32,20 @@ export function Hero() {
               Download résumé
             </a>
             <a
-              href="#experience"
+              href="#projects"
               className="rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
             >
-              See experience
+              See my work
             </a>
           </div>
         </div>
-        <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full ring-4 ring-accent-soft sm:h-44 sm:w-44">
+        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-4 ring-accent-soft sm:h-44 sm:w-44">
           <Image
             src="/images/headshot.png"
             alt={`Portrait of ${profile.name}`}
             fill
             priority
-            sizes="(min-width: 640px) 176px, 144px"
+            sizes="(min-width: 640px) 176px, 96px"
             className="object-cover"
           />
         </div>

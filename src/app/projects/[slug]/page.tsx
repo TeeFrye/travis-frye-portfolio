@@ -470,7 +470,7 @@ function Section({ section, nested = false }: { section: CaseStudySection; neste
             </thead>
             <tbody>
               {section.table.rows.map(([first, second]) => (
-                <tr key={first} className="border-t border-border align-top">
+                <tr key={`${first}|${second}`} className="border-t border-border align-top">
                   <td className="w-2/5 px-4 py-3 font-medium sm:px-5">{first}</td>
                   <td className="px-4 py-3 leading-relaxed text-muted sm:px-5">{second}</td>
                 </tr>

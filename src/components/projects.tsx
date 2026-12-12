@@ -5,15 +5,21 @@ export function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-5xl px-6 py-16">
       <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-        Projects
+        Selected work
       </h2>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
+        {projects.filter((project) => !project.hideFromGrid).map((project) => (
           <div
             key={project.slug}
             className="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8"
           >
-            <span className="w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+            <span
+              className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${
+                project.tag.startsWith("Work")
+                  ? "bg-accent text-accent-foreground"
+                  : "bg-accent-soft text-accent"
+              }`}
+            >
               {project.tag}
             </span>
             <h3 className="mt-4 text-lg font-semibold">

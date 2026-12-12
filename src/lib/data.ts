@@ -3,24 +3,26 @@ export const siteUrl = "https://www.travisfrye.dev";
 
 export const profile = {
   name: "Travis Frye",
-  tagline: "Product manager with 10+ years shipping software. I turn messy problems into products customers actually use, and I bring the numbers to prove it.",
-  eyebrow: "Product Manager",
-  location: "Indianapolis, IN",
+  tagline:
+    "I'm a product manager who ships AI products and builds with AI. Right now I take machine learning models from our data science team into production at Intelinair and put them to work inside an AI assistant. Before that, I shipped features that brought in $1.6M+ at Cisco Webex Events.",
+  eyebrow: "Product Manager · AI products",
+  location: "Indianapolis, IN · Remote",
   email: "travisfrye317@gmail.com",
   linkedin: "https://www.linkedin.com/in/travfrye/",
   resumeUrl: "/TravisFryeResume.pdf",
   /** Proof points shown under the intro. Keep them to fixed, verifiable results. */
   proof: [
-    { value: "$1M+", label: "new enterprise revenue from privacy and compliance settings", source: "Cisco Webex Events" },
+    { value: "90 days", label: "from my start to my first ML-powered analytic live in the platform and the AI assistant", source: "Intelinair" },
+    { value: "$1.6M+", label: "new revenue from privacy controls and a direct payment flow", source: "Cisco Webex Events" },
     { value: "94%", label: "adoption of AI captions and translations in 6 months", source: "Cisco Webex Events" },
-    { value: "$600K+", label: "first-year sales from a new direct payment flow", source: "Cisco Webex Events" },
   ],
+  /** Paragraphs support [text](/path) links. */
   bio: [
     "I'm a product manager who starts with the problem, not the feature. I talk to customers, look at the data, and get clear on what's worth solving before anything gets built. Then I measure whether it worked.",
-    "At Cisco Webex Events, that meant privacy and compliance settings that unlocked $1M+ in new enterprise revenue, a direct payment flow that brought in $600K+ in its first year, and AI captions and translations that reached 94% adoption in six months.",
-    "I started out adjusting auto and disability insurance claims, and I've since worked in optometry operations, health analytics, specialty care, live events, and now agtech at IntelinAir. Every move meant learning a new domain quickly. I dig into the customer, the data, and the people who know the space, and I get productive fast.",
-    "I came up through project and program management, so I also know how to get a roadmap shipped: clear priorities, Agile without the bloat, and KPIs leadership can actually decide on.",
-    "I also like building things myself. Using AI tools, I built this site, a full website for a friend launching his own business, and an AI agent that sends my family a schedule briefing every Sunday morning. Outside of work, I'm a dad to three kids, which keeps me busy and humble, and when I can sneak away, you'll find me on a golf course chasing a better round than my last one. ⛳",
+    "At Intelinair I work on AGMRI, a crop intelligence platform for ag retailers and agronomists. My first launch was a corn harvest moisture forecast. Our data science team built the model; I took it into production, designed how growers see it on every field and across the farm map, and brought it into the platform's AI assistant, where I defined the LLM requirements, use cases, and success metrics.",
+    "Before that, at Cisco Webex Events, I shipped privacy and compliance settings that unlocked $1M+ in new enterprise revenue, a direct payment flow that brought in $600K+ in its first year, and AI captions and translations that reached 94% adoption in six months.",
+    "I started out deciding insurance claims at State Farm and The Hartford, then worked in health tech, live events, and now agtech. Every move meant learning a new domain fast: the customer, the data, and the people who know the space.",
+    "I also build with AI myself. I write the spec, then build against it with AI coding agents. That's how I made this site, a site for a friend's new business, and an AI agent that sends my family a schedule briefing every Sunday. Want to know how I work? Read [Travis 101](/projects/travis-101). Outside work I'm a dad to three and usually chasing a better round of golf. ⛳",
   ],
 };
 
@@ -35,27 +37,31 @@ export type ExperienceEntry = {
 
 export const featuredExperience: ExperienceEntry[] = [
   {
-    company: "IntelinAir",
+    company: "Intelinair",
     location: "Indianapolis, IN",
     years: "2026 – Present",
     blurb:
-      "Agricultural technology company providing automated crop intelligence and data analytics to farmers and agronomists.",
+      "AgTech company whose AGMRI platform delivers AI-driven crop intelligence to ag retailers and agronomists.",
     roles: [{ title: "Product Manager", years: "2026 – Present" }],
-    highlights: [],
+    highlights: [
+      "Launched my first analytic within 90 days: a corn harvest moisture forecast. I took the data science team's model into production, designed field-level dry-down curves and a farm-wide moisture map, and brought it into the platform's AI assistant, defining the LLM requirements, use cases, and success metrics.",
+      "Leading the launch of a second analytic: I own the requirements and the AI assistant integration, and I'm running a customer pilot to prove its value.",
+      "Dug through support tickets to find why soil sample uploads were failing, wrote the spec, and shipped fixes that cut upload-related support tickets.",
+      "Build the features I spec with AI coding agents, as part of the company's agentic development workflow.",
+    ],
   },
   {
     company: "Lantern",
     location: "Indianapolis, IN",
     years: "2024 – 2026",
     blurb:
-      "Connects members with specialty care that gets them back to living life, back to good health, back to their families and back to work.",
-    roles: [{ title: "Product Operations", years: "2024 – 2026" }],
+      "Health tech platform that connects members with high-quality specialty care.",
+    roles: [{ title: "Product Operations Manager", years: "2024 – 2026" }],
     highlights: [
-      "Owned end-to-end product roadmap management by launching Aha! Roadmaps and an Ideas Portal, consolidating legacy tools and reducing planning friction across 5+ product teams.",
-      "Led an overhaul of release communication workflows with automated documentation and publishing, cutting cycle time by 50% and improving stakeholder visibility.",
-      "Partnered with leadership to define and launch Lantern's first Product career ladder and competency matrix, enabling more objective performance and promotion decisions.",
-      "Built and maintained executive KPI reporting (Roadmap Health, Backlog Hygiene, Unplanned Work Impact) for consistent department-level visibility.",
-      "Led monthly Product Demo sessions and quarterly planning, communicating vision and delivery progress across R&D, Sales, and Customer Success.",
+      "Launched Aha! Roadmaps and an Ideas Portal and owned roadmap management end to end, replacing legacy tools with one planning and intake system for 5+ product teams.",
+      "Brought AI into the product org: ran a Cursor/AI hackathon and built internal AI tools, including a Copilot agent for release notes, Claude skills for on-brand docs and decks, and a brand-monitoring tool on the Anthropic API.",
+      "Rebuilt release communications with automated documentation, publishing, and AI-assisted drafting, cutting cycle time by 50%.",
+      "Partnered with leadership to launch Lantern's first Product career ladder and competency matrix.",
     ],
   },
   {
@@ -69,12 +75,10 @@ export const featuredExperience: ExperienceEntry[] = [
       { title: "Product Manager", years: "2021 – 2022" },
     ],
     highlights: [
-      "Implemented collaboration tools for Speaker and Sponsor management, driving 5 customer renewals within 7 days of launch and 3,000+ collaborations in the first 2 months.",
-      "Introduced Privacy and Compliance settings for attendee data, unlocking $1M+ in additional Enterprise revenue, exceeding targets.",
-      "Designed a custom Lobby feature centralizing event information for planners, reaching 78% adoption within 6 months.",
-      "Developed embeddable content widgets adopted by 75%+ of small-medium events within 6 months, reducing content duplication.",
-      "Integrated AI-powered closed captions and translations into all video content, achieving 94% adoption within 6 months — outperforming third-party add-ons.",
-      "Built a direct payment flow for the exhibitor lead retrieval tool, generating $600K+ in sales in 12 months while saving CSM/Support teams 10–15 hours per week.",
+      "Built privacy and compliance controls that let planners manage attendee data and consent preferences, unlocking $1M+ in Enterprise revenue and beating targets.",
+      "Replaced a manual, support-run process with an automated payment flow for exhibitor lead retrieval that generated $600K+ in sales in 12 months and cut 10 to 15 hours a week of manual work for CS and Support.",
+      "Shipped AI-powered closed captions and translations across all video content, reaching 94% adoption in 6 months and beating third-party add-ons.",
+      "Launched speaker and sponsor collaboration workflows that drove 5 customer renewals in the first 7 days and 3,000+ collaborations in 2 months.",
     ],
   },
   {
@@ -89,9 +93,8 @@ export const featuredExperience: ExperienceEntry[] = [
       { title: "Sr. Project Manager", years: "2017 – 2019" },
     ],
     highlights: [
-      "Worked cross-functionally with engineering, UX, and stakeholders to build products, execute strategy, and drive business outcomes.",
-      "Managed pilot partnerships and 3rd-party API integrations, resulting in two new growth channels and $100K+ in new business.",
-      "Facilitated Sprint ceremonies — planning, daily scrums, retrospectives, stakeholder meetings, and demos.",
+      "Ran pilot partnerships and third-party API integrations to test new business opportunities, opening two new growth channels and $100K+ in new business.",
+      "Promoted from project to program to product management, partnering with engineering, UX, and stakeholders from discovery through delivery.",
     ],
   },
 ];
@@ -108,25 +111,9 @@ export const education = [
 ];
 
 export const skillGroups = [
-  {
-    title: "Product & Strategy",
-    skills: [
-      "Product Roadmapping",
-      "Product Strategy & Vision",
-      "Cross-functional Leadership",
-      "Executive Stakeholder Communication",
-      "Program & Delivery Management",
-      "KPI & Reporting Systems",
-    ],
-  },
-  {
-    title: "Tools & Platforms",
-    skills: ["Aha! Roadmaps", "Jira", "Confluence", "Pendo", "Amplitude", "Figma", "Miro", "SQL"],
-  },
-  {
-    title: "AI Tools",
-    skills: ["Claude Code", "AI Agents", "Prompt Design", "ChatGPT", "Cursor"],
-  },
+  { title: "AI Product", skills: ["LLM & AI assistant integration", "ML model productization", "Agentic development", "Pilots & success metrics"] },
+  { title: "Product", skills: ["Roadmapping", "Discovery", "Specs", "Workflow automation", "Launch", "Monetization"] },
+  { title: "Tools", skills: ["Claude Code", "Cursor", "GitHub Copilot", "Anthropic API", "Aha! Roadmaps", "Jira", "Amplitude", "Figma", "SQL"] },
 ];
 
 export type CaseStudySection = {
@@ -148,6 +135,8 @@ export type Project = {
   shareSummary: string;
   url: string;
   linkLabel: string;
+  /** Keep the page and "More projects" link, but leave it off the home-page grid. */
+  hideFromGrid?: boolean;
   caseStudy: {
     lede: string;
     facts: { label: string; value: string }[];
@@ -195,6 +184,91 @@ export type CaseStudyBrief = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "harvest-moisture",
+    title: "Harvest Moisture Forecast",
+    tag: "Work · Intelinair",
+    summary:
+      "A corn harvest moisture forecast inside AGMRI, Intelinair's crop intelligence platform. Our data science team built the model. I took it into production: dry-down curves on every mature field, a farm-wide moisture map, and answers in the platform's AI assistant. Live for the 2026 harvest within my first 90 days.",
+    shareSummary:
+      "How I took a data science team's harvest moisture model into production in AGMRI and its AI assistant, in my first 90 days at Intelinair.",
+    url: "https://www.intelinair.com/harvest-moisture-prediction-agmris-field-by-field-corn-moisture-forecast/",
+    linkLabel: "Read Intelinair's launch post",
+    caseStudy: {
+      lede:
+        "Growers have to decide which corn fields to harvest first, and most moisture tools only tell them what moisture is today. Intelinair's data science team built a model that forecasts it. My job was to turn that model into something growers and agronomists could use where they already work.",
+      facts: [
+        { label: "Role", value: "Product manager: production launch, user experience, AI assistant integration" },
+        { label: "Model and analytics", value: "Intelinair data science and analytics team" },
+        { label: "Status", value: "Live for corn since the 2026 harvest season" },
+      ],
+      brief: {
+        headline:
+          "A data science model became a harvest decision tool: on every field card, across the farm map, and in the AI assistant.",
+        stats: [
+          { value: "90 days", label: "from my start to launch" },
+          { value: "~2 weeks", label: "rolling forecast per field, updated daily" },
+          { value: "3", label: "places growers see it: field card, farm map, AI assistant" },
+          { value: "4", label: "moisture status bands, from Low to High" },
+        ],
+        problem:
+          "Harvest too wet and growers pay to dry the grain. Wait too long and they risk losses in the field and missed contract dates. Most tools report today's moisture, so sequencing fields across crews is guesswork.",
+        solution:
+          "I took the data science team's forecast into production in AGMRI: a dry-down curve on each mature field, a farm map colored by predicted moisture with a sort by harvest moisture, and the AI assistant answering questions like which fields will be ready in the next two weeks.",
+        impact:
+          "Live for the 2026 corn harvest, with coverage expanding as fields reach maturity.",
+        flow: [
+          { label: "Forecast model", detail: "Built by the data science team: hybrid physics and machine learning, tuned for corn" },
+          { label: "Field card", detail: "Past moisture and the predicted dry-down over about two weeks" },
+          { label: "Farm map", detail: "Mature fields colored by predicted moisture, sortable" },
+          { label: "AI assistant", detail: "Ask which fields will be ready and get an answer from the forecast" },
+        ],
+        highlights: [
+          { title: "Start where the model meets the customer", detail: "The model came from data science. My work was everything between it and the grower: where the forecast shows up, how to read it, and what the assistant can answer." },
+          { title: "Answer the real question", detail: "Growers don't ask for a moisture value. They ask which field to cut first. So the assistant use cases start from harvest decisions: what's ready, what hits a target moisture by a given date, and what order makes the best use of crews and equipment." },
+        ],
+        skills: ["ML productization", "LLM requirements", "AI assistant integration", "Data visualization", "Cross-functional delivery", "Launch"],
+      },
+      sections: [
+        {
+          heading: "Who did what",
+          table: {
+            columns: ["Data science and analytics team", "Me (product manager)"],
+            rows: [
+              ["Built and tuned the forecast model", "Took it into production in AGMRI"],
+              ["Owned the underlying analytics", "Designed the full experience with the team: field card dry-down curve and status labels"],
+              ["", "Farm map view and sort by harvest moisture"],
+              ["", "User-facing \"how it works\" explanation"],
+              ["", "AI assistant integration: LLM requirements, use cases, success metrics"],
+            ],
+          },
+          calloutLabel: "Why this matters",
+          callout:
+            "A good model doesn't help anyone until it shows up in the right place, in a form people trust, at the moment they make a decision. That's the product work.",
+        },
+        {
+          heading: "What growers see",
+          items: [
+            { label: "Dry-down curve on each field", detail: "Past moisture and the predicted path over about the next two weeks, on every mature corn field." },
+            { label: "Status labels", detail: "Low (under 18%), Mid-low (18 to 22%), Mid-high (22 to 25%), and High (25% and up)." },
+            { label: "Whole-farm map", detail: "Mature fields colored by predicted moisture, with a sort by harvest moisture to plan the order of fields." },
+            { label: "AI assistant", detail: "Questions like \"which fields will be ready in the next two weeks?\" answered from the forecast." },
+          ],
+        },
+        {
+          heading: "Bringing it into the AI assistant",
+          paragraphs: [
+            "The goal was simple: let growers ask questions of the forecast in plain language instead of reading every field card. I defined the use cases, the LLM requirements, and the success metrics for the integration. These are the questions we designed for.",
+          ],
+          items: [
+            { label: "What's ready now", detail: "\"Which fields are ready for harvest?\"" },
+            { label: "What will be ready, and when", detail: "\"Which fields will be at 20% moisture by next Friday?\" A target moisture and a date, answered field by field." },
+            { label: "A harvest plan", detail: "\"Make me a harvest plan based on dry-down.\" An order of fields that makes the most efficient use of crews, equipment, and time." },
+          ],
+        },
+      ],
+    },
+  },
   {
     slug: "family-week-ahead",
     title: "Family Week Ahead",
@@ -484,100 +558,66 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "travis-101",
-    title: "Travis 101",
-    tag: "Personal Project · Built with Claude",
+    slug: "this-portfolio",
+    title: "This Portfolio Site",
+    tag: "Personal Project",
     summary:
-      "A personal operating manual built from my own Kolbe A and DISC assessment results. It shows teammates and managers how I take action, how I communicate, where I thrive, and where my blind spots are, with what to do about each.",
+      "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel.",
     shareSummary:
-      "How I work, built from my own Kolbe A and DISC results: strengths, blind spots, and how to get the best from me.",
-    url: "https://teefrye.github.io/Working-with-Travis-101/",
-    linkLabel: "Open Travis 101",
+      "Planned, built, and deployed with Claude Code, from resume content to a live Next.js site on Vercel.",
+    url: "https://github.com/TeeFrye/travis-frye-portfolio",
+    linkLabel: "View source",
     caseStudy: {
       lede:
-        "A personal operating manual for teammates, managers, and collaborators. It's built from Kolbe A and DISC assessments I've taken, and it explains how I take action, how I communicate, where I thrive, and where I have blind spots. If you're deciding whether to work with me, it's the shortcut.",
+        "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel. The site is part of the pitch.",
       facts: [
-        { label: "Role", value: "Author and builder" },
-        { label: "Timeline", value: "March 2026, updated May 2026" },
-        { label: "Built with", value: "Claude · React · GitHub Pages" },
-        { label: "Based on", value: "My Kolbe A Index and DISC assessment results" },
+        { label: "Role", value: "Product owner and builder" },
+        { label: "Built with", value: "Claude Code · Next.js · TypeScript · Tailwind CSS v4 · Vercel" },
+        { label: "Status", value: "Live, deployed on every push" },
       ],
       brief: {
         headline:
-          "A user manual for working with me, built from my Kolbe A and DISC results: how I work, where I have blind spots, and what I do about each.",
+          "The site you're on is part of the pitch: I planned it, directed Claude Code to build it, and every push ships to Vercel.",
         stats: [
-          { value: "8", label: "Kolbe Follow Thru, my strongest mode: systems and seeing things through" },
-          { value: "S", label: "DISC Supporter: steady, consistent, and a close listener" },
-          { value: "0", label: "lines of code written by hand. Built entirely through conversation with Claude." },
+          { value: "1", label: "data file drives every page, including these case studies" },
+          { value: "Every push", label: "deploys to production automatically" },
+          { value: "2", label: "themes, light and dark, following your system setting" },
+          { value: "3", label: "holes in a hidden putting game. Tap the green." },
         ],
         problem:
-          "Self-awareness is easy to claim in an interview and hard to show. New teammates usually learn how someone works the slow way.",
+          "A resume can list AI tools, but it can't show how I actually use them, or that I can take something from idea to live.",
         solution:
-          "A published manual from my assessment results, with tabs for projects, feedback, disagreement, and meetings, plus a decoder for what my behaviors actually mean.",
+          "I planned the content and structure, then directed Claude Code from scaffold to deploy, reviewing every step. Version-controlled on GitHub, hosted on Vercel.",
         impact:
-          "Anyone deciding whether to work with me gets the shortcut. The repo shares the starting prompt, so anyone can build their own.",
-        bars: {
-          title: "My Kolbe A results",
-          max: 10,
-          rows: [
-            { label: "Follow Thru", value: 8, note: "Builds systems, establishes order, sees things through" },
-            { label: "Fact Finder", value: 7, note: "Gathers context before acting, to move with confidence" },
-            { label: "Implementor", value: 3, note: "Works in ideas and frameworks, not physical prototypes" },
-            { label: "Quick Start", value: 2, note: "Prefers a plan over a pivot" },
-          ],
-        },
-        image: {
-          src: "/images/travis-101-cover.jpg",
-          alt: "The Travis 101 cover: a deep blue page with the name Travis in large serif type, the line Fact Finder. Follow-Thru. Supporter. A field guide to working with Travis., a Begin button, and a note that it's a 3 minute read.",
-          width: 1920,
-          height: 1200,
-          heading: "The live guide",
-          caption: "The cover of Travis 101. It's a three-minute, slide-style read.",
-        },
-        highlightsTitle: "Inside the manual",
-        highlights: [
-          { title: "Blind spots, with antidotes", detail: "I can overcommit to keep things smooth, so I say \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
-          { title: "The Decoder", detail: "Quiet in a meeting means I'm processing, not checked out. The real thinking comes out in a 1:1 afterward." },
-          { title: "Send me pre-reads", detail: "I'll arrive having done the homework. Give me a complex, under-documented problem and I'll build the system that solves it." },
+          "A live, public example of using AI as leverage, not autopilot, with the source open for anyone to inspect.",
+        flow: [
+          { label: "I plan", detail: "Content, structure, and what each page should prove" },
+          { label: "Claude Code builds", detail: "Next.js, TypeScript, and Tailwind CSS, step by step" },
+          { label: "I review", detail: "Every change previewed locally before it ships" },
+          { label: "Vercel ships", detail: "A push to GitHub deploys to production" },
         ],
-        skills: ["Self-awareness", "Clear communication", "AI-assisted development", "Prompt design", "Publishing on GitHub Pages"],
+        highlights: [
+          { title: "Leverage, not autopilot", detail: "Claude Code wrote the code. I set the direction, reviewed every step, and decided what shipped." },
+          { title: "Content as data", detail: "Nearly all copy lives in one file, so updating a role or a case study is an edit, not a rebuild." },
+          { title: "Details that respect the reader", detail: "Light and dark themes, a mobile-first menu, and a putting game whose code only downloads when someone opens it." },
+        ],
+        skills: ["Product ownership", "AI-assisted development", "Next.js & TypeScript", "Tailwind CSS", "Git & GitHub", "CI/CD on Vercel"],
       },
       sections: [
         {
-          heading: "My results",
+          heading: "The approach",
           paragraphs: [
-            "Kolbe measures natural instincts: how a person takes action, not personality or intelligence. DISC measures how a person communicates and responds to their environment. Together they explain a lot about how I work.",
+            "I planned the content and structure, then used Claude Code to build it, reviewing and directing every step from scaffold to deploy. It's a working example of how I use AI tools day to day: as leverage, not autopilot.",
           ],
-          table: {
-            columns: ["Result", "What it means in practice"],
-            rows: [
-              ["Kolbe Follow Thru 8", "My strongest mode. I build systems, establish order, and see things through."],
-              ["Kolbe Fact Finder 7", "I gather context before acting, not to stall, but to move with confidence."],
-              ["Kolbe Implementor 3", "I work in ideas, systems, and frameworks rather than physical prototypes."],
-              ["Kolbe Quick Start 2", "I prefer a plan over a pivot. Constant improvisation drains me."],
-              ["DISC Supporter (S)", "I build trust through consistency, listen closely, and keep a team steady under pressure."],
-            ],
-          },
         },
         {
-          heading: "What's inside",
+          heading: "Details worth a look",
           items: [
-            { label: "Strengths", detail: "Follow Thru 8 plus DISC S is a rare combination: I care about the quality of the relationship and the quality of the deliverable." },
-            { label: "Blind spots, with antidotes", detail: "Each strength has a shadow. I can overcommit to keep things smooth, so the antidote is \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
-            { label: "A user manual", detail: "Tabs for projects, feedback, disagreement, and meetings. For example: send me pre-reads, and I'll arrive having done the homework." },
-            { label: "The Decoder", detail: "Common behaviors and what they actually mean. Quiet in a meeting means I'm processing, not checked out, and the real thinking comes out in a 1:1 afterward." },
-            { label: "Cheat sheet", detail: "What energizes me and what drains me, on one screen." },
+            { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
+            { label: "Mobile-first navigation", detail: "A dedicated mobile menu, and LinkedIn links that open in the native app on phones." },
+            { label: "A hidden putting game", detail: "Tap the green in the hero (or the ⛳ in the nav) for a three-hole round. Its code only downloads when someone opens it." },
+            { label: "Case-study pages", detail: "Each project gets its own page, generated at build time from one data file." },
           ],
-        },
-        {
-          heading: "Why I built it",
-          paragraphs: [
-            "Two honest reasons: to get comfortable with AI-assisted development, and to get back into GitHub and shipping something to the web. I built it entirely through conversation with Claude, with no manual coding, and published it on GitHub Pages. The repo shares the starting prompt so anyone can build their own.",
-            "Self-awareness is easy to claim in an interview and hard to show. This puts my strengths and blind spots in writing, along with what I do about each one.",
-          ],
-          calloutLabel: "The short version",
-          callout:
-            "Give me a complex, under-documented problem and the context around it. I'll build the system that solves it and see it through.",
         },
       ],
     },
@@ -686,88 +726,103 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "this-portfolio",
-    title: "This Portfolio Site",
-    tag: "Personal Project",
+    slug: "travis-101",
+    title: "Travis 101",
+    tag: "Personal Project · Built with Claude",
     summary:
-      "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel.",
+      "A personal operating manual built from my own Kolbe A and DISC assessment results. It shows teammates and managers how I take action, how I communicate, where I thrive, and where my blind spots are, with what to do about each.",
     shareSummary:
-      "Planned, built, and deployed with Claude Code, from resume content to a live Next.js site on Vercel.",
-    url: "https://github.com/TeeFrye/travis-frye-portfolio",
-    linkLabel: "View source",
+      "How I work, built from my own Kolbe A and DISC results: strengths, blind spots, and how to get the best from me.",
+    url: "https://teefrye.github.io/Working-with-Travis-101/",
+    hideFromGrid: true,
+    linkLabel: "Open Travis 101",
     caseStudy: {
       lede:
-        "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel. The site is part of the pitch.",
+        "A personal operating manual for teammates, managers, and collaborators. It's built from Kolbe A and DISC assessments I've taken, and it explains how I take action, how I communicate, where I thrive, and where I have blind spots. If you're deciding whether to work with me, it's the shortcut.",
       facts: [
-        { label: "Role", value: "Product owner and builder" },
-        { label: "Built with", value: "Claude Code · Next.js · TypeScript · Tailwind CSS v4 · Vercel" },
-        { label: "Status", value: "Live, deployed on every push" },
+        { label: "Role", value: "Author and builder" },
+        { label: "Timeline", value: "March 2026, updated May 2026" },
+        { label: "Built with", value: "Claude · React · GitHub Pages" },
+        { label: "Based on", value: "My Kolbe A Index and DISC assessment results" },
       ],
       brief: {
         headline:
-          "The site you're on is part of the pitch: I planned it, directed Claude Code to build it, and every push ships to Vercel.",
+          "A user manual for working with me, built from my Kolbe A and DISC results: how I work, where I have blind spots, and what I do about each.",
         stats: [
-          { value: "1", label: "data file drives every page, including these case studies" },
-          { value: "Every push", label: "deploys to production automatically" },
-          { value: "2", label: "themes, light and dark, following your system setting" },
-          { value: "3", label: "holes in a hidden putting game. Tap the green." },
+          { value: "8", label: "Kolbe Follow Thru, my strongest mode: systems and seeing things through" },
+          { value: "S", label: "DISC Supporter: steady, consistent, and a close listener" },
+          { value: "0", label: "lines of code written by hand. Built entirely through conversation with Claude." },
         ],
         problem:
-          "A resume can list AI tools, but it can't show how I actually use them, or that I can take something from idea to live.",
+          "Self-awareness is easy to claim in an interview and hard to show. New teammates usually learn how someone works the slow way.",
         solution:
-          "I planned the content and structure, then directed Claude Code from scaffold to deploy, reviewing every step. Version-controlled on GitHub, hosted on Vercel.",
+          "A published manual from my assessment results, with tabs for projects, feedback, disagreement, and meetings, plus a decoder for what my behaviors actually mean.",
         impact:
-          "A live, public example of using AI as leverage, not autopilot, with the source open for anyone to inspect.",
-        flow: [
-          { label: "I plan", detail: "Content, structure, and what each page should prove" },
-          { label: "Claude Code builds", detail: "Next.js, TypeScript, and Tailwind CSS, step by step" },
-          { label: "I review", detail: "Every change previewed locally before it ships" },
-          { label: "Vercel ships", detail: "A push to GitHub deploys to production" },
-        ],
+          "Anyone deciding whether to work with me gets the shortcut. The repo shares the starting prompt, so anyone can build their own.",
+        bars: {
+          title: "My Kolbe A results",
+          max: 10,
+          rows: [
+            { label: "Follow Thru", value: 8, note: "Builds systems, establishes order, sees things through" },
+            { label: "Fact Finder", value: 7, note: "Gathers context before acting, to move with confidence" },
+            { label: "Implementor", value: 3, note: "Works in ideas and frameworks, not physical prototypes" },
+            { label: "Quick Start", value: 2, note: "Prefers a plan over a pivot" },
+          ],
+        },
+        image: {
+          src: "/images/travis-101-cover.jpg",
+          alt: "The Travis 101 cover: a deep blue page with the name Travis in large serif type, the line Fact Finder. Follow-Thru. Supporter. A field guide to working with Travis., a Begin button, and a note that it's a 3 minute read.",
+          width: 1920,
+          height: 1200,
+          heading: "The live guide",
+          caption: "The cover of Travis 101. It's a three-minute, slide-style read.",
+        },
+        highlightsTitle: "Inside the manual",
         highlights: [
-          { title: "Leverage, not autopilot", detail: "Claude Code wrote the code. I set the direction, reviewed every step, and decided what shipped." },
-          { title: "Content as data", detail: "Nearly all copy lives in one file, so updating a role or a case study is an edit, not a rebuild." },
-          { title: "Details that respect the reader", detail: "Light and dark themes, a mobile-first menu, and a putting game whose code only downloads when someone opens it." },
+          { title: "Blind spots, with antidotes", detail: "I can overcommit to keep things smooth, so I say \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
+          { title: "The Decoder", detail: "Quiet in a meeting means I'm processing, not checked out. The real thinking comes out in a 1:1 afterward." },
+          { title: "Send me pre-reads", detail: "I'll arrive having done the homework. Give me a complex, under-documented problem and I'll build the system that solves it." },
         ],
-        skills: ["Product ownership", "AI-assisted development", "Next.js & TypeScript", "Tailwind CSS", "Git & GitHub", "CI/CD on Vercel"],
+        skills: ["Self-awareness", "Clear communication", "AI-assisted development", "Prompt design", "Publishing on GitHub Pages"],
       },
       sections: [
         {
-          heading: "The approach",
+          heading: "My results",
           paragraphs: [
-            "I planned the content and structure, then used Claude Code to build it, reviewing and directing every step from scaffold to deploy. It's a working example of how I use AI tools day to day: as leverage, not autopilot.",
+            "Kolbe measures natural instincts: how a person takes action, not personality or intelligence. DISC measures how a person communicates and responds to their environment. Together they explain a lot about how I work.",
+          ],
+          table: {
+            columns: ["Result", "What it means in practice"],
+            rows: [
+              ["Kolbe Follow Thru 8", "My strongest mode. I build systems, establish order, and see things through."],
+              ["Kolbe Fact Finder 7", "I gather context before acting, not to stall, but to move with confidence."],
+              ["Kolbe Implementor 3", "I work in ideas, systems, and frameworks rather than physical prototypes."],
+              ["Kolbe Quick Start 2", "I prefer a plan over a pivot. Constant improvisation drains me."],
+              ["DISC Supporter (S)", "I build trust through consistency, listen closely, and keep a team steady under pressure."],
+            ],
+          },
+        },
+        {
+          heading: "What's inside",
+          items: [
+            { label: "Strengths", detail: "Follow Thru 8 plus DISC S is a rare combination: I care about the quality of the relationship and the quality of the deliverable." },
+            { label: "Blind spots, with antidotes", detail: "Each strength has a shadow. I can overcommit to keep things smooth, so the antidote is \"let me check what I'm already carrying.\" I can over-research, so I set a \"good enough to move\" bar before starting." },
+            { label: "A user manual", detail: "Tabs for projects, feedback, disagreement, and meetings. For example: send me pre-reads, and I'll arrive having done the homework." },
+            { label: "The Decoder", detail: "Common behaviors and what they actually mean. Quiet in a meeting means I'm processing, not checked out, and the real thinking comes out in a 1:1 afterward." },
+            { label: "Cheat sheet", detail: "What energizes me and what drains me, on one screen." },
           ],
         },
         {
-          heading: "Details worth a look",
-          items: [
-            { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
-            { label: "Mobile-first navigation", detail: "A dedicated mobile menu, and LinkedIn links that open in the native app on phones." },
-            { label: "A hidden putting game", detail: "Tap the green in the hero (or the ⛳ in the nav) for a three-hole round. Its code only downloads when someone opens it." },
-            { label: "Case-study pages", detail: "Each project gets its own page, generated at build time from one data file." },
+          heading: "Why I built it",
+          paragraphs: [
+            "Two honest reasons: to get comfortable with AI-assisted development, and to get back into GitHub and shipping something to the web. I built it entirely through conversation with Claude, with no manual coding, and published it on GitHub Pages. The repo shares the starting prompt so anyone can build their own.",
+            "Self-awareness is easy to claim in an interview and hard to show. This puts my strengths and blind spots in writing, along with what I do about each one.",
           ],
+          calloutLabel: "The short version",
+          callout:
+            "Give me a complex, under-documented problem and the context around it. I'll build the system that solves it and see it through.",
         },
       ],
     },
-  },
-];
-
-export const buildProcess = [
-  {
-    label: "Plan & Build",
-    detail:
-      "Claude Code — an AI coding agent I directed step by step: reviewing content, structure, and every line before it shipped.",
-  },
-  {
-    label: "Framework",
-    detail: "Next.js, TypeScript, and Tailwind CSS v4.",
-  },
-  {
-    label: "Version Control",
-    detail: "Git, hosted on GitHub — public repo linked above.",
-  },
-  {
-    label: "Hosting & CI/CD",
-    detail: "Deployed on Vercel, with automatic builds on every push.",
   },
 ];
