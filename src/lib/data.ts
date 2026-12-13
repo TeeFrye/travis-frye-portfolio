@@ -123,7 +123,7 @@ export const education = [
 export const skillGroups = [
   { title: "AI Product", skills: ["LLM & AI assistant integration", "ML model productization", "Agentic development", "Pilots & success metrics"] },
   { title: "Product", skills: ["Roadmapping", "Discovery", "Specs", "Workflow automation", "Launch", "Monetization"] },
-  { title: "Tools", skills: ["Claude Code", "Codex", "Cursor", "GitHub Copilot", "Anthropic API", "Aha! Roadmaps", "Amplitude", "SQL"] },
+  { title: "Tools", skills: ["Claude Code", "Codex", "Cursor", "GitHub Copilot", "Anthropic API", "Aha! Roadmaps", "Jira", "Amplitude", "Pendo", "SQL"] },
 ];
 
 export type CaseStudySection = {
