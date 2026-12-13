@@ -17,12 +17,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Travis Frye · Product Manager, AI Products",
   description:
-    "Product manager who ships AI products and builds with AI. Case studies, results, and resume.",
+    "Product manager who ships AI-powered features and builds with AI. Case studies, results, and resume.",
   metadataBase: new URL(siteUrl),
   openGraph: {
     title: "Travis Frye · Product Manager, AI Products",
     description:
-      "Product manager who ships AI products and builds with AI. Case studies, results, and resume.",
+      "Product manager who ships AI-powered features and builds with AI. Case studies, results, and resume.",
     type: "website",
   },
 };

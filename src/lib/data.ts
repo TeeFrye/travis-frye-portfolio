@@ -4,7 +4,7 @@ export const siteUrl = "https://www.travisfrye.dev";
 export const profile = {
   name: "Travis Frye",
   tagline:
-    "I'm a product manager who ships AI products and builds with AI. Right now I take machine learning models from our data science team into production at Intelinair and put them to work inside an AI assistant. Before that, I shipped features that brought in $1.6M+ at Cisco Webex Events.",
+    "I'm a product manager who ships AI-powered features and builds with AI. Right now I bring machine learning models from our data science team into the product at Intelinair and put them to work inside an AI assistant. Before that, I shipped features that brought in $1.6M+ at Cisco Webex Events.",
   eyebrow: "Product Manager · AI products",
   location: "Indianapolis, IN · Remote",
   email: "travisfrye317@gmail.com",
@@ -47,7 +47,7 @@ export const featuredExperience: ExperienceEntry[] = [
       "Launched my first analytic within 90 days: a corn harvest moisture forecast. I took the data science team's model into production, designed field-level dry-down curves and a farm-wide moisture map, and brought it into the platform's AI assistant, defining the LLM requirements, use cases, and success metrics.",
       "Leading the launch of a second analytic: I own the requirements and the AI assistant integration, and I'm running a customer pilot to prove its value.",
       "Dug through support tickets to find why soil sample uploads were failing, wrote the spec, and shipped fixes that cut upload-related support tickets.",
-      "Build the features I spec with AI coding agents, as part of the company's agentic development workflow.",
+      "Ship features to production myself by directing AI coding agents through the company's agentic pipeline, from build and dev testing to code review and merge.",
     ],
   },
   {

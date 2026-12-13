@@ -9,6 +9,6 @@ export default function Image() {
   return renderOgCard({
     eyebrow: profile.eyebrow,
     title: profile.name,
-    body: "Product manager who ships AI products and builds with AI. Case studies, results, and resume.",
+    body: "Product manager who ships AI-powered features and builds with AI. Case studies, results, and resume.",
   });
 }
