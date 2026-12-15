@@ -3,8 +3,10 @@ export const siteUrl = "https://www.travisfrye.dev";
 
 export const profile = {
   name: "Travis Frye",
+  /** The large opening line, then the sentence or two under it. */
+  headline: "I'm a product manager who ships AI-powered features and builds with AI.",
   tagline:
-    "I'm a product manager who ships AI-powered features and builds with AI. Right now I bring machine learning models from our data science team into the product at Intelinair and put them to work inside an AI assistant. Before that, I shipped features that brought in $1.6M+ at Cisco Webex Events.",
+    "Right now I bring machine learning models from our data science team into the product at Intelinair and put them to work inside an AI assistant. Before that, I shipped features that brought in $1.6M+ at Cisco Webex Events.",
   eyebrow: "Product Manager · AI products",
   location: "Indianapolis, IN · Remote",
   email: "travisfrye317@gmail.com",
@@ -19,10 +21,8 @@ export const profile = {
   /** Paragraphs support [text](/path) links. */
   bio: [
     "I'm a product manager who starts with the problem, not the feature. I talk to customers, look at the data, and get clear on what's worth solving before anything gets built. Then I measure whether it worked.",
-    "At Intelinair I work on AGMRI, a crop intelligence platform for ag retailers and agronomists. My first launch was a corn harvest moisture forecast. Our data science team built the model; I took it into production, designed how growers see it on every field and across the farm map, and brought it into the platform's AI assistant, where I defined the LLM requirements, use cases, and success metrics.",
-    "Before that, at Cisco Webex Events, I shipped privacy and compliance settings that unlocked $1M+ in new enterprise revenue, a direct payment flow that brought in $600K+ in its first year, and AI captions and translations that reached 94% adoption in six months.",
     "I started out deciding insurance claims at State Farm and The Hartford, then worked in health tech, live events, and now agtech. Every move meant learning a new domain fast: the customer, the data, and the people who know the space.",
-    "I also build with AI myself. I write the spec, then build against it with AI coding agents. That's how I made this site, a site for a friend's new business, and an AI agent that sends my family a schedule briefing every Sunday. Want to know how I work? Read [Travis 101](/projects/travis-101). Outside work I'm a dad to three and usually chasing a better round of golf. ⛳",
+    "I also build with AI myself. I write the spec, then build against it with AI coding agents. That's how I made this site, a site for a friend's new business, and an AI agent that sends my family a schedule briefing every Sunday. Want to know how I work? Read [Travis 101](/projects/travis-101). Outside work I'm a dad to three and usually chasing a better round of golf.",
   ],
 };
 
@@ -32,7 +32,11 @@ export type ExperienceEntry = {
   years: string;
   blurb: string;
   roles: { title: string; years: string }[];
+  /** The one number shown in the row. It must also appear in the highlights. */
+  result: { value: string; label: string };
   highlights: string[];
+  /** Links to a case study page from the open row. */
+  caseStudySlug?: string;
 };
 
 export const featuredExperience: ExperienceEntry[] = [
@@ -43,6 +47,8 @@ export const featuredExperience: ExperienceEntry[] = [
     blurb:
       "AgTech company whose AGMRI platform delivers AI-driven crop intelligence to ag retailers and agronomists.",
     roles: [{ title: "Product Manager", years: "2026 – Present" }],
+    result: { value: "90 days", label: "to launch my first analytic" },
+    caseStudySlug: "harvest-moisture",
     highlights: [
       "Launched my first analytic within 90 days: a corn harvest moisture forecast. I took the data science team's model into production, designed field-level dry-down curves and a farm-wide moisture map, and brought it into the platform's AI assistant, defining the LLM requirements, use cases, and success metrics.",
       "Leading the launch of a second analytic: I own the requirements and the AI assistant integration, and I'm running a customer pilot to prove its value.",
@@ -57,6 +63,7 @@ export const featuredExperience: ExperienceEntry[] = [
     blurb:
       "Health tech platform that connects members with high-quality specialty care.",
     roles: [{ title: "Product Operations Manager", years: "2024 – 2026" }],
+    result: { value: "50%", label: "shorter release communications cycle" },
     highlights: [
       "Launched Aha! Roadmaps and an Ideas Portal and owned roadmap management end to end, replacing legacy tools with one planning and intake system for 5+ product teams.",
       "Brought AI into the product org: ran a Cursor/AI hackathon and built internal AI tools, including a Copilot agent for release notes, Claude skills for on-brand docs and decks, and a brand-monitoring tool on the Anthropic API.",
@@ -74,6 +81,7 @@ export const featuredExperience: ExperienceEntry[] = [
       { title: "Senior Product Manager", years: "2022 – 2024" },
       { title: "Product Manager", years: "2021 – 2022" },
     ],
+    result: { value: "$1.6M+", label: "new revenue from two launches" },
     highlights: [
       "Built privacy and compliance controls that let planners manage attendee data and consent preferences, unlocking $1M+ in Enterprise revenue and beating targets.",
       "Replaced a manual, support-run process with an automated payment flow for exhibitor lead retrieval that generated $600K+ in sales in 12 months and cut 10 to 15 hours a week of manual work for CS and Support.",
@@ -92,6 +100,7 @@ export const featuredExperience: ExperienceEntry[] = [
       { title: "Program Manager", years: "2019 – 2020" },
       { title: "Sr. Project Manager", years: "2017 – 2019" },
     ],
+    result: { value: "$100K+", label: "new business from pilots and integrations" },
     highlights: [
       "Ran pilot partnerships and third-party API integrations to test new business opportunities, opening two new growth channels and $100K+ in new business.",
       "Promoted from project to program to product management, partnering with engineering, UX, and stakeholders from discovery through delivery.",
@@ -145,8 +154,13 @@ export type Project = {
   shareSummary: string;
   url: string;
   linkLabel: string;
-  /** Keep the page and "More projects" link, but leave it off the home-page grid. */
-  hideFromGrid?: boolean;
+  /** How it appears on the home page. Leave out to keep only the page and "More projects" link. */
+  home?: {
+    /** One or two short sentences. */
+    blurb: string;
+    /** With an image, the project gets a large feature. Without one, it gets a row. */
+    image?: { src: string; darkSrc?: string; alt: string; width: number; height: number; caption?: string };
+  };
   caseStudy: {
     lede: string;
     facts: { label: string; value: string }[];
@@ -195,91 +209,6 @@ export type CaseStudyBrief = {
 
 export const projects: Project[] = [
   {
-    slug: "harvest-moisture",
-    title: "Harvest Moisture Forecast",
-    tag: "Work · Intelinair",
-    summary:
-      "A corn harvest moisture forecast inside AGMRI, Intelinair's crop intelligence platform. Our data science team built the model. I took it into production: dry-down curves on every mature field, a farm-wide moisture map, and answers in the platform's AI assistant. Live for the 2026 harvest within my first 90 days.",
-    shareSummary:
-      "How I took a data science team's harvest moisture model into production in AGMRI and its AI assistant, in my first 90 days at Intelinair.",
-    url: "https://www.intelinair.com/harvest-moisture-prediction-agmris-field-by-field-corn-moisture-forecast/",
-    linkLabel: "Read Intelinair's launch post",
-    caseStudy: {
-      lede:
-        "Growers have to decide which corn fields to harvest first, and most moisture tools only tell them what moisture is today. Intelinair's data science team built a model that forecasts it. My job was to turn that model into something growers and agronomists could use where they already work.",
-      facts: [
-        { label: "Role", value: "Product manager: production launch, user experience, AI assistant integration" },
-        { label: "Model and analytics", value: "Intelinair data science and analytics team" },
-        { label: "Status", value: "Live for corn since the 2026 harvest season" },
-      ],
-      brief: {
-        headline:
-          "A data science model became a harvest decision tool: on every field card, across the farm map, and in the AI assistant.",
-        stats: [
-          { value: "90 days", label: "from my start to launch" },
-          { value: "~2 weeks", label: "rolling forecast per field, updated daily" },
-          { value: "3", label: "places growers see it: field card, farm map, AI assistant" },
-          { value: "4", label: "moisture status bands, from Low to High" },
-        ],
-        problem:
-          "Harvest too wet and growers pay to dry the grain. Wait too long and they risk losses in the field and missed contract dates. Most tools report today's moisture, so sequencing fields across crews is guesswork.",
-        solution:
-          "I took the data science team's forecast into production in AGMRI: a dry-down curve on each mature field, a farm map colored by predicted moisture with a sort by harvest moisture, and the AI assistant answering questions like which fields will be ready in the next two weeks.",
-        impact:
-          "Live for the 2026 corn harvest, with coverage expanding as fields reach maturity.",
-        flow: [
-          { label: "Forecast model", detail: "Built by the data science team: hybrid physics and machine learning, tuned for corn" },
-          { label: "Field card", detail: "Past moisture and the predicted dry-down over about two weeks" },
-          { label: "Farm map", detail: "Mature fields colored by predicted moisture, sortable" },
-          { label: "AI assistant", detail: "Ask which fields will be ready and get an answer from the forecast" },
-        ],
-        highlights: [
-          { title: "Start where the model meets the customer", detail: "The model came from data science. My work was everything between it and the grower: where the forecast shows up, how to read it, and what the assistant can answer." },
-          { title: "Answer the real question", detail: "Growers don't ask for a moisture value. They ask which field to cut first. So the assistant use cases start from harvest decisions: what's ready, what hits a target moisture by a given date, and what order makes the best use of crews and equipment." },
-        ],
-        skills: ["ML productization", "LLM requirements", "AI assistant integration", "Data visualization", "Cross-functional delivery", "Launch"],
-      },
-      sections: [
-        {
-          heading: "Who did what",
-          table: {
-            columns: ["Data science and analytics team", "Me (product manager)"],
-            rows: [
-              ["Built and tuned the forecast model", "Took it into production in AGMRI"],
-              ["Owned the underlying analytics", "Designed the full experience with the team: field card dry-down curve and status labels"],
-              ["", "Farm map view and sort by harvest moisture"],
-              ["", "User-facing \"how it works\" explanation"],
-              ["", "AI assistant integration: LLM requirements, use cases, success metrics"],
-            ],
-          },
-          calloutLabel: "Why this matters",
-          callout:
-            "A good model doesn't help anyone until it shows up in the right place, in a form people trust, at the moment they make a decision. That's the product work.",
-        },
-        {
-          heading: "What growers see",
-          items: [
-            { label: "Dry-down curve on each field", detail: "Past moisture and the predicted path over about the next two weeks, on every mature corn field." },
-            { label: "Status labels", detail: "Low (under 18%), Mid-low (18 to 22%), Mid-high (22 to 25%), and High (25% and up)." },
-            { label: "Whole-farm map", detail: "Mature fields colored by predicted moisture, with a sort by harvest moisture to plan the order of fields." },
-            { label: "AI assistant", detail: "Questions like \"which fields will be ready in the next two weeks?\" answered from the forecast." },
-          ],
-        },
-        {
-          heading: "Bringing it into the AI assistant",
-          paragraphs: [
-            "The goal was simple: let growers ask questions of the forecast in plain language instead of reading every field card. I defined the use cases, the LLM requirements, and the success metrics for the integration. These are the questions we designed for.",
-          ],
-          items: [
-            { label: "What's ready now", detail: "\"Which fields are ready for harvest?\"" },
-            { label: "What will be ready, and when", detail: "\"Which fields will be at 20% moisture by next Friday?\" A target moisture and a date, answered field by field." },
-            { label: "A harvest plan", detail: "\"Make me a harvest plan based on dry-down.\" An order of fields that makes the most efficient use of crews, equipment, and time." },
-          ],
-        },
-      ],
-    },
-  },
-  {
     slug: "family-week-ahead",
     title: "Family Week Ahead",
     tag: "Personal Project · AI Agent",
@@ -289,6 +218,17 @@ export const projects: Project[] = [
       "An AI agent that reconciles my family's scattered schedules and emails us a Sunday briefing. Live every week since October 2026.",
     url: "https://github.com/TeeFrye/family-week-ahead",
     linkLabel: "View on GitHub",
+    home: {
+      blurb:
+        "Five scattered family schedule sources, reconciled into one five-minute Sunday read. Discovery showed the real problem before I built anything.",
+      image: {
+        src: "/images/family-week-ahead-callouts.png",
+        alt: "The top of a real Sunday briefing email: call-outs listing schedule overlaps and missing events, with names and places blurred.",
+        width: 1900,
+        height: 450,
+        caption: "A real Sunday briefing. Names and places are blurred.",
+      },
+    },
     caseStudy: {
       lede:
         "A scheduled AI agent that reconciles a family's scattered schedule sources and emails a Sunday-morning \"Week Ahead\" briefing, with one-tap links to add anything missing to the shared calendar. The goal: a digital calendar my wife and I can both trust and easily add to. Built in public, with the product thinking documented as carefully as the code.",
@@ -449,6 +389,17 @@ export const projects: Project[] = [
       "A free youth basketball app for coaches: 116 drills, a practice builder, and a sideline timer. Works offline, no account.",
     url: "https://teefrye.github.io/hoops-index-drill-library/",
     linkLabel: "Open the app",
+    home: {
+      blurb:
+        "A youth basketball practice, planned in the gym and run from a phone. Built for the sideline, not the desk.",
+      image: {
+        src: "/images/hoops-index-screens-light.png",
+        darkSrc: "/images/hoops-index-screens-dark.png",
+        alt: "Four phone screens from Hoops Index: the drill library, the practice builder, a practice plan, and the sideline timer.",
+        width: 2938,
+        height: 1468,
+      },
+    },
     caseStudy: {
       lede:
         "I coach youth basketball while working a full-time job. Often I get to the gym with 15 minutes or less to plan an hour of practice, without knowing if 8 kids or 12 will show up. Hoops Index is the tool I wanted on the sideline: pick a length, a roster, an age group, and a focus, get a full practice, then run it from my phone.",
@@ -568,71 +519,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "this-portfolio",
-    title: "This Portfolio Site",
-    tag: "Personal Project",
-    summary:
-      "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel.",
-    shareSummary:
-      "Planned, built, and deployed with Claude Code, from resume content to a live Next.js site on Vercel.",
-    url: "https://github.com/TeeFrye/travis-frye-portfolio",
-    linkLabel: "View source",
-    caseStudy: {
-      lede:
-        "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel. The site is part of the pitch.",
-      facts: [
-        { label: "Role", value: "Product owner and builder" },
-        { label: "Built with", value: "Claude Code · Next.js · TypeScript · Tailwind CSS v4 · Vercel" },
-        { label: "Status", value: "Live, deployed on every push" },
-      ],
-      brief: {
-        headline:
-          "The site you're on is part of the pitch: I planned it, directed Claude Code to build it, and every push ships to Vercel.",
-        stats: [
-          { value: "1", label: "data file drives every page, including these case studies" },
-          { value: "Every push", label: "deploys to production automatically" },
-          { value: "2", label: "themes, light and dark, following your system setting" },
-          { value: "3", label: "holes in a hidden putting game. Tap the green." },
-        ],
-        problem:
-          "A resume can list AI tools, but it can't show how I actually use them, or that I can take something from idea to live.",
-        solution:
-          "I planned the content and structure, then directed Claude Code from scaffold to deploy, reviewing every step. Version-controlled on GitHub, hosted on Vercel.",
-        impact:
-          "A live, public example of using AI as leverage, not autopilot, with the source open for anyone to inspect.",
-        flow: [
-          { label: "I plan", detail: "Content, structure, and what each page should prove" },
-          { label: "Claude Code builds", detail: "Next.js, TypeScript, and Tailwind CSS, step by step" },
-          { label: "I review", detail: "Every change previewed locally before it ships" },
-          { label: "Vercel ships", detail: "A push to GitHub deploys to production" },
-        ],
-        highlights: [
-          { title: "Leverage, not autopilot", detail: "Claude Code wrote the code. I set the direction, reviewed every step, and decided what shipped." },
-          { title: "Content as data", detail: "Nearly all copy lives in one file, so updating a role or a case study is an edit, not a rebuild." },
-          { title: "Details that respect the reader", detail: "Light and dark themes, a mobile-first menu, and a putting game whose code only downloads when someone opens it." },
-        ],
-        skills: ["Product ownership", "AI-assisted development", "Next.js & TypeScript", "Tailwind CSS", "Git & GitHub", "CI/CD on Vercel"],
-      },
-      sections: [
-        {
-          heading: "The approach",
-          paragraphs: [
-            "I planned the content and structure, then used Claude Code to build it, reviewing and directing every step from scaffold to deploy. It's a working example of how I use AI tools day to day: as leverage, not autopilot.",
-          ],
-        },
-        {
-          heading: "Details worth a look",
-          items: [
-            { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
-            { label: "Mobile-first navigation", detail: "A dedicated mobile menu, and LinkedIn links that open in the native app on phones." },
-            { label: "A hidden putting game", detail: "Tap the green in the hero (or the flag in the menu) for a three-hole round. Its code only downloads when someone opens it." },
-            { label: "Case-study pages", detail: "Each project gets its own page, generated at build time from one data file." },
-          ],
-        },
-      ],
-    },
-  },
-  {
     slug: "mj-custom-clubs",
     title: "MJ Custom Clubs",
     tag: "Client Project",
@@ -642,6 +528,7 @@ export const projects: Project[] = [
       "A friend's golf fitting shop, online two months before opening day. The site helped him land manufacturers like Mizuno and TaylorMade.",
     url: "https://mjcustomclubs.com/",
     linkLabel: "View live site",
+    home: { blurb: "A friend's golf fitting shop, online two months before opening day." },
     caseStudy: {
       lede:
         "A friend was striking out on his own, opening a custom golf club fitting shop in November 2026, and was stuck trying to stand up a site himself. He drove the design and layout; I built and launched it two months before opening day so he could focus on the shop, and the site ended up helping him land equipment manufacturers for his lineup.",
@@ -736,6 +623,157 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "this-portfolio",
+    title: "This Portfolio Site",
+    tag: "Personal Project",
+    summary:
+      "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel.",
+    shareSummary:
+      "Planned, built, and deployed with Claude Code, from resume content to a live Next.js site on Vercel.",
+    url: "https://github.com/TeeFrye/travis-frye-portfolio",
+    linkLabel: "View source",
+    home: { blurb: "I planned it, directed Claude Code to build it, and every push ships to Vercel." },
+    caseStudy: {
+      lede:
+        "Planned, built, and deployed with Claude Code, from resume content to a working Next.js site, version-controlled on GitHub and shipped to Vercel. The site is part of the pitch.",
+      facts: [
+        { label: "Role", value: "Product owner and builder" },
+        { label: "Built with", value: "Claude Code · Next.js · TypeScript · Tailwind CSS v4 · Vercel" },
+        { label: "Status", value: "Live, deployed on every push" },
+      ],
+      brief: {
+        headline:
+          "The site you're on is part of the pitch: I planned it, directed Claude Code to build it, and every push ships to Vercel.",
+        stats: [
+          { value: "1", label: "data file drives every page, including these case studies" },
+          { value: "Every push", label: "deploys to production automatically" },
+          { value: "2", label: "themes, light and dark, following your system setting" },
+          { value: "3", label: "holes in a hidden putting game. Tap the green." },
+        ],
+        problem:
+          "A resume can list AI tools, but it can't show how I actually use them, or that I can take something from idea to live.",
+        solution:
+          "I planned the content and structure, then directed Claude Code from scaffold to deploy, reviewing every step. Version-controlled on GitHub, hosted on Vercel.",
+        impact:
+          "A live, public example of using AI as leverage, not autopilot, with the source open for anyone to inspect.",
+        flow: [
+          { label: "I plan", detail: "Content, structure, and what each page should prove" },
+          { label: "Claude Code builds", detail: "Next.js, TypeScript, and Tailwind CSS, step by step" },
+          { label: "I review", detail: "Every change previewed locally before it ships" },
+          { label: "Vercel ships", detail: "A push to GitHub deploys to production" },
+        ],
+        highlights: [
+          { title: "Leverage, not autopilot", detail: "Claude Code wrote the code. I set the direction, reviewed every step, and decided what shipped." },
+          { title: "Content as data", detail: "Nearly all copy lives in one file, so updating a role or a case study is an edit, not a rebuild." },
+          { title: "Details that respect the reader", detail: "Light and dark themes, a mobile-first menu, and a putting game whose code only downloads when someone opens it." },
+        ],
+        skills: ["Product ownership", "AI-assisted development", "Next.js & TypeScript", "Tailwind CSS", "Git & GitHub", "CI/CD on Vercel"],
+      },
+      sections: [
+        {
+          heading: "The approach",
+          paragraphs: [
+            "I planned the content and structure, then used Claude Code to build it, reviewing and directing every step from scaffold to deploy. It's a working example of how I use AI tools day to day: as leverage, not autopilot.",
+          ],
+        },
+        {
+          heading: "Details worth a look",
+          items: [
+            { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
+            { label: "Mobile-first navigation", detail: "A dedicated mobile menu, and LinkedIn links that open in the native app on phones." },
+            { label: "A hidden putting game", detail: "Tap the green in the hero (or the flag in the menu) for a three-hole round. Its code only downloads when someone opens it." },
+            { label: "Case-study pages", detail: "Each project gets its own page, generated at build time from one data file." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "harvest-moisture",
+    title: "Harvest Moisture Forecast",
+    tag: "Work · Intelinair",
+    summary:
+      "A corn harvest moisture forecast inside AGMRI, Intelinair's crop intelligence platform. Our data science team built the model. I took it into production: dry-down curves on every mature field, a farm-wide moisture map, and answers in the platform's AI assistant. Live for the 2026 harvest within my first 90 days.",
+    shareSummary:
+      "How I took a data science team's harvest moisture model into production in AGMRI and its AI assistant, in my first 90 days at Intelinair.",
+    url: "https://www.intelinair.com/harvest-moisture-prediction-agmris-field-by-field-corn-moisture-forecast/",
+    linkLabel: "Read Intelinair's launch post",
+    caseStudy: {
+      lede:
+        "Growers have to decide which corn fields to harvest first, and most moisture tools only tell them what moisture is today. Intelinair's data science team built a model that forecasts it. My job was to turn that model into something growers and agronomists could use where they already work.",
+      facts: [
+        { label: "Role", value: "Product manager: production launch, user experience, AI assistant integration" },
+        { label: "Model and analytics", value: "Intelinair data science and analytics team" },
+        { label: "Status", value: "Live for corn since the 2026 harvest season" },
+      ],
+      brief: {
+        headline:
+          "A data science model became a harvest decision tool: on every field card, across the farm map, and in the AI assistant.",
+        stats: [
+          { value: "90 days", label: "from my start to launch" },
+          { value: "~2 weeks", label: "rolling forecast per field, updated daily" },
+          { value: "3", label: "places growers see it: field card, farm map, AI assistant" },
+          { value: "4", label: "moisture status bands, from Low to High" },
+        ],
+        problem:
+          "Harvest too wet and growers pay to dry the grain. Wait too long and they risk losses in the field and missed contract dates. Most tools report today's moisture, so sequencing fields across crews is guesswork.",
+        solution:
+          "I took the data science team's forecast into production in AGMRI: a dry-down curve on each mature field, a farm map colored by predicted moisture with a sort by harvest moisture, and the AI assistant answering questions like which fields will be ready in the next two weeks.",
+        impact:
+          "Live for the 2026 corn harvest, with coverage expanding as fields reach maturity.",
+        flow: [
+          { label: "Forecast model", detail: "Built by the data science team: hybrid physics and machine learning, tuned for corn" },
+          { label: "Field card", detail: "Past moisture and the predicted dry-down over about two weeks" },
+          { label: "Farm map", detail: "Mature fields colored by predicted moisture, sortable" },
+          { label: "AI assistant", detail: "Ask which fields will be ready and get an answer from the forecast" },
+        ],
+        highlights: [
+          { title: "Start where the model meets the customer", detail: "The model came from data science. My work was everything between it and the grower: where the forecast shows up, how to read it, and what the assistant can answer." },
+          { title: "Answer the real question", detail: "Growers don't ask for a moisture value. They ask which field to cut first. So the assistant use cases start from harvest decisions: what's ready, what hits a target moisture by a given date, and what order makes the best use of crews and equipment." },
+        ],
+        skills: ["ML productization", "LLM requirements", "AI assistant integration", "Data visualization", "Cross-functional delivery", "Launch"],
+      },
+      sections: [
+        {
+          heading: "Who did what",
+          table: {
+            columns: ["Data science and analytics team", "Me (product manager)"],
+            rows: [
+              ["Built and tuned the forecast model", "Took it into production in AGMRI"],
+              ["Owned the underlying analytics", "Designed the full experience with the team: field card dry-down curve and status labels"],
+              ["", "Farm map view and sort by harvest moisture"],
+              ["", "User-facing \"how it works\" explanation"],
+              ["", "AI assistant integration: LLM requirements, use cases, success metrics"],
+            ],
+          },
+          calloutLabel: "Why this matters",
+          callout:
+            "A good model doesn't help anyone until it shows up in the right place, in a form people trust, at the moment they make a decision. That's the product work.",
+        },
+        {
+          heading: "What growers see",
+          items: [
+            { label: "Dry-down curve on each field", detail: "Past moisture and the predicted path over about the next two weeks, on every mature corn field." },
+            { label: "Status labels", detail: "Low (under 18%), Mid-low (18 to 22%), Mid-high (22 to 25%), and High (25% and up)." },
+            { label: "Whole-farm map", detail: "Mature fields colored by predicted moisture, with a sort by harvest moisture to plan the order of fields." },
+            { label: "AI assistant", detail: "Questions like \"which fields will be ready in the next two weeks?\" answered from the forecast." },
+          ],
+        },
+        {
+          heading: "Bringing it into the AI assistant",
+          paragraphs: [
+            "The goal was simple: let growers ask questions of the forecast in plain language instead of reading every field card. I defined the use cases, the LLM requirements, and the success metrics for the integration. These are the questions we designed for.",
+          ],
+          items: [
+            { label: "What's ready now", detail: "\"Which fields are ready for harvest?\"" },
+            { label: "What will be ready, and when", detail: "\"Which fields will be at 20% moisture by next Friday?\" A target moisture and a date, answered field by field." },
+            { label: "A harvest plan", detail: "\"Make me a harvest plan based on dry-down.\" An order of fields that makes the most efficient use of crews, equipment, and time." },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "travis-101",
     title: "Travis 101",
     tag: "Personal Project · Built with Claude",
@@ -744,7 +782,6 @@ export const projects: Project[] = [
     shareSummary:
       "How I work, built from my own Kolbe A and DISC results: strengths, blind spots, and how to get the best from me.",
     url: "https://teefrye.github.io/Working-with-Travis-101/",
-    hideFromGrid: true,
     linkLabel: "Open Travis 101",
     caseStudy: {
       lede:

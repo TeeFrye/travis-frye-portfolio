@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { GolfPutt } from "@/components/golf-putt";
 
@@ -29,23 +29,39 @@ export function PuttingGameHost() {
   return open ? <PuttingGame onClose={() => setOpen(false)} /> : null;
 }
 
-// Easter egg: the hero putt animation doubles as the button that opens a three-hole putting game.
+// Easter egg: the hero putt doubles as the button that opens a three-hole putting game.
 export function PuttingGreen() {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [rolling, setRolling] = useState(false);
+
+  // Start the putt once the green is on screen, so nobody misses it by scrolling late.
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setRolling(true);
+        observer.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <>
-      <button
-        type="button"
-        onClick={openPuttingGame}
-        aria-label="Play a three-hole putting game"
-        title="Fancy a round?"
-        className="mt-14 block w-full cursor-pointer overflow-x-clip rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      >
-        <GolfPutt />
-      </button>
-      <p className="putting-hint mt-2 text-right font-mono text-xs text-muted">
-        Fancy a round? Tap the green ⛳
-      </p>
-    </>
+    <button
+      ref={ref}
+      type="button"
+      onClick={openPuttingGame}
+      aria-label="Play a three-hole putting game"
+      className={`group block w-full cursor-pointer pb-5 text-left ${rolling ? "putt-rolling" : ""}`}
+    >
+      <GolfPutt />
+      <span className="mt-1 inline-flex min-h-6 items-center text-sm underline decoration-1 underline-offset-4 group-hover:decoration-2">
+        Fancy a round? Tap the green
+      </span>
+    </button>
   );
 }
 

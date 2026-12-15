@@ -49,13 +49,18 @@ In `src/components/ui.tsx`. Use these before writing new styles.
 |---|---|
 | `buttonClass` | The one main action in a view |
 | `linkClass`, `inlineLinkClass` | Every other action; links inside a sentence |
+| `turfClass`, `turfButtonClass` | A dark green contour band and the main action on it |
 | `PageSection`, `Subheading` | Home-page sections; headings inside case studies |
 | `StatRow` | Results as large figures under rules |
 | `RuledColumns` | Short titled points side by side; `ordered` for steps |
 
+The contour lines are `public/images/contours.svg`, drawn by `scripts/contours.py`.
+
+A project appears on the home page when it has a `home` entry in `data.ts`: with an image it becomes a large feature, without one it becomes a row.
+
 ## Motion
 
-One opening moment: the putt rolls past the three results and drops. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
+One opening moment: a slow putt (about 12 seconds) rolls past the three results and drops. It starts when the green is on screen. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
 
 ## Content rules
 

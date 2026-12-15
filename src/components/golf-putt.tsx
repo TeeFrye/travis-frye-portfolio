@@ -1,57 +1,29 @@
-// Decorative hero flourish: a ball drops in, bounces once, and rolls into the cup.
+// The hero putt, seen from above: a ball rolls along the dotted line and drops in the cup.
 // Pure SVG + CSS (keyframes live in globals.css); respects prefers-reduced-motion.
-// The green spans the hero; on narrow screens the left end is cropped so the cup stays in view.
+// On narrow screens the left end is cropped, so the ball rolls in and the cup stays in view.
 export function GolfPutt() {
   return (
     <svg
-      viewBox="0 0 960 80"
+      viewBox="0 0 1200 104"
       preserveAspectRatio="xMaxYMid slice"
-      className="golf-putt block h-20 w-full overflow-visible"
+      className="block h-26 w-full overflow-visible"
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id="golf-green" gradientUnits="userSpaceOnUse" x1="0" x2="960" y1="0" y2="0">
-          <stop offset="0" style={{ stopColor: "var(--accent)", stopOpacity: 0 }} />
-          <stop offset="0.5" style={{ stopColor: "var(--accent)", stopOpacity: 0.35 }} />
-          <stop offset="1" style={{ stopColor: "var(--accent)", stopOpacity: 0.6 }} />
-        </linearGradient>
-        {/* Everything above the green, plus the cup, so the ball can sink out of sight */}
-        <clipPath id="golf-ball-clip">
-          <rect x="-100" y="-200" width="1160" height="270" />
-          <rect x="910" y="70" width="20" height="9" />
-        </clipPath>
-      </defs>
-
-      {/* Green, with a gap for the cup */}
+      {/* Keep this curve in step with offset-path on .putt-ball */}
       <path
-        d="M0 70 H909 M931 70 H960"
-        stroke="url(#golf-green)"
+        d="M20 44C240 4 420 22 610 58S960 108 1130 66"
+        fill="none"
+        stroke="var(--turf-foreground)"
         strokeWidth="2"
+        strokeDasharray="2 9"
         strokeLinecap="round"
       />
-
-      {/* Cup */}
-      <rect x="910" y="70" width="20" height="9" rx="2" fill="var(--border)" />
-
-      {/* Flag */}
-      <line x1="920" y1="2" x2="920" y2="70" stroke="var(--muted)" strokeWidth="1.5" />
-      <path className="golf-flag" d="M920 2 L944 9 L920 16 Z" fill="var(--flag)" />
-
-      {/* Ball: outer group moves horizontally, inner group handles the vertical bounce */}
-      <g clipPath="url(#golf-ball-clip)">
-        <g className="golf-ball-x">
-          <g className="golf-ball-y">
-            <circle
-              cx="0"
-              cy="64"
-              r="5.5"
-              fill="var(--surface)"
-              stroke="var(--muted)"
-              strokeWidth="1"
-            />
-          </g>
-        </g>
+      <ellipse cx="1130" cy="68" rx="13" ry="6.5" fill="#06150c" />
+      <path d="M1130 68V6" stroke="var(--turf-foreground)" strokeWidth="2.5" />
+      <path d="M1131 6l34 11-34 11z" fill="var(--flag)" />
+      <g className="putt-ball">
+        <circle className="putt-drop" cx="20" cy="44" r="7" fill="#fff" />
       </g>
     </svg>
   );

@@ -145,79 +145,55 @@
   color: var(--color-turf-foreground);
 }
 
-/* Hero golf putt: ball drops in, bounces once, rolls into the cup. */
-.golf-putt,
-.putting-hint {
-  --putt-duration: 4.2s;
-  --putt-delay: 0.4s;
+/* Contour lines on the dark green bands. The line art is a mask, so its color follows the theme. */
+.contours::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--contour);
+  mask: url("/images/contours.svg") center / cover no-repeat;
 }
 
-.golf-ball-x {
-  animation: golf-ball-x var(--putt-duration) var(--putt-delay) both;
+/*
+ * Hero putt: a slow roll along the dotted line that dies into the cup.
+ * It waits at the start until the green is on screen (see putting-green.tsx).
+ */
+.putt-ball {
+  /* Same curve as the dotted line in golf-putt.tsx, starting from the ball. */
+  offset-path: path("M0 0C220 -40 400 -22 590 14S940 64 1110 22");
+  offset-rotate: 0deg;
+  animation: putt-roll 12s 0.6s cubic-bezier(0.25, 0.5, 0.55, 0.95) both paused;
 }
 
-.golf-ball-y {
-  animation: golf-ball-y var(--putt-duration) var(--putt-delay) both;
-}
-
-.golf-flag {
+.putt-drop {
   transform-box: fill-box;
-  transform-origin: left center;
-  animation: golf-flag 0.7s calc(var(--putt-delay) + var(--putt-duration) - 0.1s) ease-in-out both;
+  transform-origin: center;
+  animation: putt-drop 0.25s 12.55s ease-in both paused;
 }
 
-@keyframes golf-ball-x {
-  0% { transform: translateX(60px); animation-timing-function: linear; }
-  23.81% { transform: translateX(380px); animation-timing-function: cubic-bezier(0.333, 0.561, 0.667, 0.895); }
-  /* Long roll: picks up the in-air speed and decelerates steadily (constant friction) into the cup */
-  91.43%, 100% { transform: translateX(920px); }
+.putt-rolling .putt-ball,
+.putt-rolling .putt-drop {
+  animation-play-state: running;
 }
 
-@keyframes golf-ball-y {
-  0% { transform: translateY(-70px); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6); }
-  3.57% { opacity: 1; }
-  11.9% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  17.86% { transform: translateY(-18px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
-  23.81% { transform: translateY(0); animation-timing-function: linear; }
-  90.95% { transform: translateY(0); animation-timing-function: cubic-bezier(0.5, 0, 1, 1); }
-  98.33%, 100% { transform: translateY(16px); opacity: 1; }
+@keyframes putt-roll {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
 }
 
-/* Phones only see the right end of the green, so the ball drops in closer to the cup. */
-@media (max-width: 639px) {
-  .golf-ball-x {
-    animation-name: golf-ball-x-sm;
-  }
+@keyframes putt-drop {
+  from { transform: scale(1); }
+  to { transform: scale(0); }
 }
 
-@keyframes golf-ball-x-sm {
-  0% { transform: translateX(645px); animation-timing-function: linear; }
-  23.81% { transform: translateX(745px); animation-timing-function: cubic-bezier(0.333, 0.541, 0.667, 0.876); }
-  91.43%, 100% { transform: translateX(920px); }
-}
-
-/* Easter-egg hint fades in once the ball drops. */
-.putting-hint {
-  animation: putting-hint-in 0.6s calc(var(--putt-delay) + var(--putt-duration) + 0.3s) ease-out both;
-}
-
-@keyframes putting-hint-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes golf-flag {
-  0%, 100% { transform: skewY(0deg); }
-  30% { transform: skewY(-8deg); }
-  60% { transform: skewY(5deg); }
-}
-
+/* Without motion, the ball rests beside the cup. */
 @media (prefers-reduced-motion: reduce) {
-  .golf-ball-x,
-  .golf-ball-y,
-  .golf-flag,
-  .putting-hint {
-    animation-duration: 1ms;
-    animation-delay: 0s;
+  .putt-ball {
+    animation: none;
+    offset-distance: 96.5%;
+  }
+  .putt-drop {
+    animation: none;
   }
 }

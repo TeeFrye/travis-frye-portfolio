@@ -10,6 +10,14 @@ import type { ReactNode } from "react";
 export const buttonClass =
   "inline-flex min-h-12 items-center bg-action px-5 font-bold text-action-foreground transition-transform hover:-translate-y-0.5 motion-reduce:transform-none";
 
+/** The main action on a dark green band. */
+export const turfButtonClass =
+  "inline-flex min-h-12 items-center bg-turf-foreground px-5 font-bold text-turf transition-transform hover:-translate-y-0.5 motion-reduce:transform-none";
+
+/** A full-width dark green band with contour lines. */
+export const turfClass =
+  "contours relative isolate overflow-hidden bg-turf text-turf-foreground [&_:focus-visible]:outline-turf-foreground";
+
 /** Every other action. Tall enough to tap, underlined so it reads as a link. */
 export const linkClass =
   "inline-flex min-h-11 items-center font-bold underline decoration-1 underline-offset-4 hover:decoration-[3px]";
@@ -22,14 +30,27 @@ export const inlineLinkClass =
 export const pageClass = "mx-auto w-full max-w-page px-gutter";
 
 /** A home-page section with its large heading. */
-export function PageSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function PageSection({
+  id,
+  title,
+  band = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  /** Sets the section on a slightly darker ground. */
+  band?: boolean;
+  children: ReactNode;
+}) {
   const headingId = `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={headingId} className={`${pageClass} py-section`}>
-      <h2 id={headingId} className="type-display text-section">
-        {title}
-      </h2>
-      <div className="mt-8 sm:mt-10">{children}</div>
+    <section id={id} aria-labelledby={headingId} className={band ? "bg-band" : undefined}>
+      <div className={`${pageClass} py-section`}>
+        <h2 id={headingId} className="type-display text-section">
+          {title}
+        </h2>
+        <div className="mt-8 sm:mt-10">{children}</div>
+      </div>
     </section>
   );
 }
@@ -40,7 +61,7 @@ export function Subheading({ children }: { children: ReactNode }) {
 }
 
 /** A row of large results, separated by rules. Text between ~~tildes~~ is struck through. */
-export function StatRow({ stats }: { stats: { value: string; label: string; source?: string }[] }) {
+export function StatRow({ stats }: { stats: { value: string; label: string }[] }) {
   return (
     <dl
       className={`grid gap-x-8 gap-y-6 ${
@@ -56,7 +77,6 @@ export function StatRow({ stats }: { stats: { value: string; label: string; sour
             <span className="mt-2 block leading-snug">
               <WithStrike text={stat.label} />
             </span>
-            {stat.source && <span className="mt-1 block text-sm text-muted">{stat.source}</span>}
           </dd>
         </div>
       ))}

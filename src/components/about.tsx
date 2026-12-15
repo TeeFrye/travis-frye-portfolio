@@ -17,11 +17,11 @@ function WithLinks({ text }: { text: string }) {
 
 export function About() {
   return (
-    <PageSection id="about" title="About">
+    <PageSection id="about" title="About" band>
       <div className="grid gap-12 md:grid-cols-[7fr_5fr] md:gap-20">
         <div className="max-w-prose space-y-4 leading-relaxed">
           {profile.bio.map((paragraph) => (
-            <p key={paragraph}>
+            <p key={paragraph} className="first:text-lead first:leading-snug first:font-semibold first:tracking-tight">
               <WithLinks text={paragraph} />
             </p>
           ))}
