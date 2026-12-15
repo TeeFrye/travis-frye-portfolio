@@ -2,57 +2,147 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Design tokens. The reasoning behind them is in DESIGN.md.
+ * Change a color here and every component follows.
+ */
 :root {
-  --background: #fafaf9;
-  --surface: #ffffff;
-  --foreground: #14181a;
-  --muted: #5c6669;
-  --border: #e4e7e6;
-  --accent: #0f766e;
-  --accent-foreground: #ffffff;
-  --accent-soft: #ecf5f3;
-  --flag: #dc2626;
+  color-scheme: light;
+
+  /* Page */
+  --background: #e9efe3;
+  --band: #dce6d4; /* a quieter section ground */
+  --surface: #f4f7f0;
+  --foreground: #13231a;
+  --muted: #4f5b51;
+  --border: #b7c3b3; /* decorative hairlines */
+  --rule: #78877a; /* lines that carry structure, 3:1 or better */
+
+  /* Links and quiet emphasis */
+  --accent: #14532d;
+  --accent-foreground: #e9efe3;
+  --accent-soft: #dce6d4;
+
+  /* The one main action in a view */
+  --action: #b3261e;
+  --action-foreground: #ffffff;
+
+  /* The green: full-width dark bands, with light text in both themes */
+  --turf: #14532d;
+  --turf-foreground: #e9efe3;
+  --contour: #2b6b43;
+  --flag: #ff6b57;
 }
 
 .dark {
-  --background: #0a0f0e;
-  --surface: #101615;
-  --foreground: #eef4f2;
-  --muted: #93a3a0;
-  --border: #1f2b29;
-  --accent: #2dd4bf;
-  --accent-foreground: #04201c;
-  --accent-soft: #102622;
-  --flag: #f87171;
+  color-scheme: dark;
+
+  --background: #0e1a13;
+  --band: #14241a;
+  --surface: #14241a;
+  --foreground: #e4ecdd;
+  --muted: #9daa9c;
+  --border: #2b3d31;
+  --rule: #667a6b;
+
+  --accent: #7cc68d;
+  --accent-foreground: #0e1a13;
+  --accent-soft: #1a3022;
+
+  --action: #ff7a66;
+  --action-foreground: #1e0905;
+
+  --turf: #123d24;
+  --turf-foreground: #e9efe3;
+  --contour: #215736;
+  --flag: #ff6b57;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-band: var(--band);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-turf: var(--turf);
+  --color-turf-foreground: var(--turf-foreground);
+  --color-contour: var(--contour);
+  --color-flag: var(--flag);
+
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+@theme {
+  /* Fluid sizes, so headings need no breakpoints */
+  --text-name: clamp(2.5rem, 7.4vw, 6.125rem);
+  --text-section: clamp(2.375rem, 5.6vw, 4.5rem);
+  --text-feature: clamp(1.875rem, 3.6vw, 2.875rem);
+  --text-lead: clamp(1.3125rem, 2.15vw, 1.75rem);
+  --text-figure: clamp(3.25rem, 6.6vw, 5.5rem);
+
+  /* Content width and the space between page sections */
+  --container-page: 79.5rem;
+  --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
+  --spacing-section: clamp(3.5rem, 8vw, 7rem);
 }
 
-html {
-  scroll-behavior: smooth;
-  /* Keep anchor targets clear of the sticky header */
-  scroll-padding-top: 4.5rem;
+/* One typeface, three widths: wide for headings, normal for reading, narrow for numbers. */
+@utility type-display {
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+@utility type-title {
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@utility type-figure {
+  font-stretch: 62%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  html {
+    /* Keep anchor targets clear of the sticky header */
+    scroll-padding-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
+  background: var(--color-turf);
+  color: var(--color-turf-foreground);
 }
 
 /* Hero golf putt: ball drops in, bounces once, rolls into the cup. */

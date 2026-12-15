@@ -1,0 +1,51 @@
+# Design: The Yardage Book
+
+The visual direction for travisfrye.dev. Approved as a homepage mockup on December 15, 2026. Tokens live in `src/app/globals.css`.
+
+## The idea
+
+A yardage book is how a golfer studies a hole before choosing a shot: read the ground, pick a line, commit. The site borrows its drawing style (contour lines, a plotted putt, big plain numbers) because that is close to how product work gets done.
+
+Golf shapes the drawing, not the words. No golf puns, hole numbers, or par in headings or case studies. Someone who has never played should not notice they are missing anything.
+
+## Color
+
+| Token | Use |
+|---|---|
+| `background`, `band`, `surface` | Pale green page, quieter section ground, raised areas |
+| `foreground`, `muted` | Main and secondary text |
+| `border`, `rule` | Decorative hairlines; lines that carry structure |
+| `accent` | Links and quiet emphasis |
+| `action` | Red. The one main action in a view, and nothing else |
+| `turf`, `turf-foreground`, `contour`, `flag` | The dark green bands and what is drawn on them |
+
+Dark mode is the same course at dusk, not a separate look. Text must meet WCAG AA (4.5:1) in both themes.
+
+## Type
+
+Archivo only, using its width axis for contrast.
+
+| Utility | Width | Use |
+|---|---|---|
+| `type-display` | Wide, black | The name and section headings |
+| `type-title` | Slightly wide, extra bold | Project, company, and feature names |
+| `type-figure` | Narrow, extra bold | Results and other large numbers |
+| (default) | Normal | Reading text, 16 to 17px |
+
+Sizes: `text-name`, `text-section`, `text-feature`, `text-lead`, `text-figure`. Nothing below 13px. Labels use sentence case, not tracked capitals.
+
+## Layout
+
+- Separate things with ruled lines and space, not rounded boxes and shadows.
+- Full-width bands, content up to `max-w-page`, sides padded with `px-gutter`, sections with `py-section`.
+- Home page order: hero, projects, experience, about, contact.
+- Experience is a ruled table with one key result per job. Details open in place.
+
+## Motion
+
+One opening moment: the putt rolls past the three results and drops. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
+
+## Content rules
+
+- Employer work is never the lead feature and gets no product imagery. Personal and client projects lead.
+- The projects section is framed as learning in public, not as a trophy case.

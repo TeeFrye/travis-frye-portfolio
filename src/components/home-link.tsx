@@ -14,7 +14,8 @@ export function HomeLink({ className, children }: { className?: string; children
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (pathname !== "/" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     history.replaceState(history.state, "", "/");
   }
 
