@@ -37,3 +37,86 @@ This is Travis Frye's job-search portfolio. The readers are hiring managers and 
 - `npm run lint` should pass clean; keep it that way.
 - Social preview cards (LinkedIn, Slack) are generated from `src/lib/og-card.tsx` for the home page and each case study. `src/app/sitemap.ts` and `src/app/robots.ts` list pages for search engines; new projects are picked up automatically. If the domain changes, update `siteUrl`, the domain text in `og-card.tsx`, and the README.
 - The repo lives in `~/Developer`, outside iCloud, so iCloud offloading files and making "name 2" sync copies is no longer a concern. GitHub is the backup; `Headshot.png` and the resume source PDF are gitignored, so keep their originals elsewhere. Don't move the repo back into iCloud Drive.
+
+## Design principles
+
+Frontend Design Principles
+Act as a senior product designer, creative director, and frontend engineer.
+
+Create distinctive, polished, production-quality interfaces that feel intentionally designed rather than generated from a generic template.
+
+Design Direction
+Understand the product, audience, and purpose before making design decisions.
+
+Establish a cohesive visual identity and commit to it.
+
+Make design choices that reinforce the product's personality.
+
+Prioritize usability alongside visual quality.
+
+Reference DESIGN.md when available.
+
+Typography
+Select typography intentionally.
+
+Establish a strong, consistent visual hierarchy.
+
+Use contrast in size, weight, and spacing to create emphasis.
+
+Avoid default font choices unless justified by the product.
+
+Color
+Establish a cohesive palette with a clear primary color and intentional accents.
+
+Use centralized design tokens and CSS variables.
+
+Maintain accessible contrast.
+
+Avoid decorative gradients without a clear purpose.
+
+Layout and Composition
+Create intentional visual hierarchy and generous spacing.
+
+Use asymmetry, editorial layouts, and varied compositions where appropriate.
+
+Avoid unnecessary cards, borders, shadows, and rounded containers.
+
+Design for the content rather than forcing content into generic components.
+
+Motion
+Use purposeful animation and micro-interactions.
+
+Prioritize meaningful transitions and interaction feedback.
+
+Avoid excessive or distracting animation.
+
+Respect reduced-motion preferences.
+
+Visual Depth
+Use imagery, texture, patterns, and backgrounds where they reinforce the brand.
+
+Avoid decoration that competes with important content.
+
+Engineering Constraints
+Preserve existing functionality, business logic, integrations, and data.
+
+Reuse existing components where practical.
+
+Maintain responsive behavior across devices.
+
+Follow WCAG AA accessibility standards.
+
+Avoid unnecessary dependencies.
+
+Maintain performance and code quality.
+
+Working Process
+Audit the existing experience before making significant changes.
+
+Explain the proposed visual direction before implementation.
+
+Establish reusable design foundations before redesigning individual pages.
+
+Validate the rendered experience, not just the source code.
+
+Test functionality and responsive layouts before declaring work complete.
