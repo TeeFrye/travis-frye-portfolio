@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile, education, skillGroups } from "@/lib/data";
+import { PageSection, inlineLinkClass } from "@/components/ui";
 
 /** Renders [text](/path) as a link. */
 function WithLinks({ text }: { text: string }) {
@@ -7,7 +8,7 @@ function WithLinks({ text }: { text: string }) {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) return part;
     return (
-      <Link key={i} href={match[2]} className="font-medium text-accent underline-offset-4 hover:underline">
+      <Link key={i} href={match[2]} className={inlineLinkClass}>
         {match[1]}
       </Link>
     );
@@ -16,56 +17,35 @@ function WithLinks({ text }: { text: string }) {
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-5xl px-6 py-16">
-      <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-        About
-      </h2>
-      <div className="mt-6 grid gap-12 sm:grid-cols-5">
-        <div className="sm:col-span-3">
-          <div className="space-y-4 text-base leading-relaxed text-foreground/90">
-            {profile.bio.map((paragraph) => (
-              <p key={paragraph}>
-                <WithLinks text={paragraph} />
-              </p>
-            ))}
-          </div>
+    <PageSection id="about" title="About">
+      <div className="grid gap-12 md:grid-cols-[7fr_5fr] md:gap-20">
+        <div className="max-w-prose space-y-4 leading-relaxed">
+          {profile.bio.map((paragraph) => (
+            <p key={paragraph}>
+              <WithLinks text={paragraph} />
+            </p>
+          ))}
+        </div>
 
-          <div className="mt-8">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
-              Education
-            </h3>
-            <ul className="mt-3 space-y-1 text-sm text-muted">
+        <div className="space-y-5">
+          {skillGroups.map((group) => (
+            <div key={group.title} className="border-t border-rule pt-3">
+              <h3 className="type-title">{group.title}</h3>
+              <p className="mt-1 leading-relaxed">{group.skills.join(", ")}</p>
+            </div>
+          ))}
+          <div className="border-t border-rule pt-3">
+            <h3 className="type-title">Education</h3>
+            <ul className="mt-1 space-y-1 leading-relaxed">
               {education.map((item) => (
                 <li key={item.degree}>
-                  {item.degree} — {item.school}, {item.year}
+                  {item.degree}, {item.school}, {item.year}
                 </li>
               ))}
             </ul>
           </div>
         </div>
-
-        <div className="sm:col-span-2">
-          <div className="space-y-6">
-            {skillGroups.map((group) => (
-              <div key={group.title}>
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
-                  {group.title}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-foreground/80"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
-    </section>
+    </PageSection>
   );
 }

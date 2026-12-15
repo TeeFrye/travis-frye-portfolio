@@ -2,6 +2,7 @@ import { HomeLink } from "./home-link";
 import { MobileMenu } from "./mobile-menu";
 import { PlayGolfButton, PuttingGameHost } from "./putting-green";
 import { ThemeToggle } from "./theme-toggle";
+import { linkClass, pageClass } from "./ui";
 
 const links = [
   { href: "/#about", label: "About" },
@@ -12,15 +13,15 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <HomeLink className="text-sm font-semibold tracking-tight">Travis Frye</HomeLink>
-        <nav className="hidden items-center gap-6 text-sm text-muted md:flex">
+    <header className="sticky top-0 z-50 border-b border-rule bg-background">
+      <div className={`${pageClass} flex h-16 items-center justify-between`}>
+        <HomeLink className="type-title inline-flex min-h-11 items-center text-lg">Travis Frye</HomeLink>
+        <nav className="hidden items-center gap-2 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-accent"
+              className="inline-flex min-h-11 items-center px-3 font-medium underline-offset-4 hover:underline"
             >
               {link.label}
             </a>
@@ -30,7 +31,7 @@ export function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 sm:inline-block"
+            className={`${linkClass} max-sm:hidden`}
           >
             Get in touch
           </a>

@@ -1,40 +1,28 @@
 import Image from "next/image";
 import { profile } from "@/lib/data";
 import { PuttingGreen } from "@/components/putting-green";
+import { StatRow, buttonClass, linkClass, pageClass } from "@/components/ui";
 
 export function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-5xl px-6 pt-8 pb-20 sm:pt-24 sm:pb-28">
+    <section id="top" className={`${pageClass} pt-8 pb-12 sm:pt-16`}>
       <div className="flex flex-col-reverse items-center gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
-        <div className="max-w-xl text-center sm:text-left">
-          <p className="mb-3 text-sm font-medium text-accent">
+        <div className="max-w-3xl text-center sm:text-left">
+          <p className="mb-3 text-muted">
             {profile.eyebrow} · {profile.location}
           </p>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="type-display text-name">
             {profile.name}
           </h1>
-          <p className="mt-4 text-lg text-muted">{profile.tagline}</p>
-          <ul className="mt-8 grid gap-3 text-left sm:grid-cols-3">
-            {profile.proof.map((item) => (
-              <li key={item.value} className="rounded-xl border border-border bg-surface px-4 py-3">
-                <p className="text-2xl font-semibold tracking-tight text-accent">{item.value}</p>
-                <p className="mt-1 text-xs leading-snug text-foreground/80">{item.label}</p>
-                <p className="mt-1.5 text-[11px] text-muted">{item.source}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-            <a
-              href={profile.resumeUrl}
-              download
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-            >
+          <p className="mt-5 text-lg">{profile.tagline}</p>
+          <div className="mt-8 text-left">
+            <StatRow stats={profile.proof} />
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 sm:justify-start">
+            <a href={profile.resumeUrl} download className={buttonClass}>
               Download résumé
             </a>
-            <a
-              href="#projects"
-              className="rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-            >
+            <a href="#projects" className={linkClass}>
               See my work
             </a>
           </div>

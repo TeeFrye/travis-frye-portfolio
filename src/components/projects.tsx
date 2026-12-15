@@ -1,55 +1,35 @@
 import Link from "next/link";
 import { projects } from "@/lib/data";
+import { PageSection, linkClass } from "@/components/ui";
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-6 py-16">
-      <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-        Learning in public
-      </h2>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+    <PageSection id="projects" title="Learning in public">
+      <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         {projects.filter((project) => !project.hideFromGrid).map((project) => (
-          <div
-            key={project.slug}
-            className="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8"
-          >
-            <span
-              className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${
-                project.tag.startsWith("Work")
-                  ? "bg-accent text-accent-foreground"
-                  : "bg-accent-soft text-accent"
-              }`}
-            >
-              {project.tag}
-            </span>
-            <h3 className="mt-4 text-lg font-semibold">
-              <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
+          <li key={project.slug} className="flex flex-col border-t-2 border-foreground pt-5">
+            <p className="text-muted">{project.tag}</p>
+            <h3 className="type-title mt-1 text-2xl sm:text-3xl">
+              <Link href={`/projects/${project.slug}`} className="underline-offset-4 hover:underline">
                 {project.title}
               </Link>
             </h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-              {project.summary}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+            <p className="mt-3 flex-1 leading-relaxed">{project.summary}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6">
               <Link
                 href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1 text-accent transition-opacity hover:opacity-80"
+                aria-label={`Read case study: ${project.title}`}
+                className={linkClass}
               >
                 Read case study
-                <span aria-hidden="true">→</span>
               </Link>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-muted transition-colors hover:text-accent"
-              >
+              <a href={project.url} target="_blank" rel="noreferrer" className={linkClass}>
                 {project.linkLabel} ↗
               </a>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </PageSection>
   );
 }

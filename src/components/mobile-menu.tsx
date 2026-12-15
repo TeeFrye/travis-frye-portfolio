@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { openPuttingGame } from "./putting-green";
+import { linkClass, pageClass } from "./ui";
 
 type Link = { href: string; label: string };
 
@@ -36,9 +37,9 @@ export function MobileMenu({ links }: { links: Link[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="flex h-11 w-11 cursor-pointer items-center justify-center transition-colors hover:text-action"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           {open ? (
             <path d="M18 6 6 18M6 6l12 12" />
           ) : (
@@ -57,15 +58,15 @@ export function MobileMenu({ links }: { links: Link[] }) {
           />
           <nav
             id="mobile-menu"
-            className="relative border-b border-border bg-background shadow-lg"
+            className="relative border-b border-rule bg-background"
           >
-            <ul className="mx-auto flex max-w-5xl flex-col px-6 py-2">
+            <ul className={`${pageClass} flex flex-col py-2`}>
               {links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-base text-foreground transition-colors hover:text-accent"
+                    className="block py-3 text-lg font-medium underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </a>
@@ -78,17 +79,17 @@ export function MobileMenu({ links }: { links: Link[] }) {
                     setOpen(false);
                     openPuttingGame();
                   }}
-                  className="block w-full py-3 text-left text-base text-foreground transition-colors hover:text-accent"
+                  className="block w-full cursor-pointer py-3 text-left text-lg font-medium underline-offset-4 hover:underline"
                 >
                   ⛳ Play a round
                 </button>
               </li>
             </ul>
-            <div className="mx-auto max-w-5xl px-6 pb-5 sm:hidden">
+            <div className={`${pageClass} pb-4 sm:hidden`}>
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="block rounded-full bg-accent px-4 py-2.5 text-center text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+                className={linkClass}
               >
                 Get in touch
               </a>

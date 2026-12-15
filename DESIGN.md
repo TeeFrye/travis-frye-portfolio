@@ -41,11 +41,24 @@ Sizes: `text-name`, `text-section`, `text-feature`, `text-lead`, `text-figure`. 
 - Home page order: hero, projects, experience, about, contact.
 - Experience is a ruled table with one key result per job. Details open in place.
 
+## Shared pieces
+
+In `src/components/ui.tsx`. Use these before writing new styles.
+
+| Piece | Use |
+|---|---|
+| `buttonClass` | The one main action in a view |
+| `linkClass`, `inlineLinkClass` | Every other action; links inside a sentence |
+| `PageSection`, `Subheading` | Home-page sections; headings inside case studies |
+| `StatRow` | Results as large figures under rules |
+| `RuledColumns` | Short titled points side by side; `ordered` for steps |
+
 ## Motion
 
 One opening moment: the putt rolls past the three results and drops. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
 
 ## Content rules
 
+- Harvest Moisture is linked from the Intelinair row in Experience, not from the projects section.
 - Employer work is never the lead feature and gets no product imagery. Personal and client projects lead.
 - The projects section is framed as learning in public, not as a trophy case.
