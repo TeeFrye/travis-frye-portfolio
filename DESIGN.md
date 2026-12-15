@@ -52,11 +52,13 @@ In `src/components/ui.tsx`. Use these before writing new styles.
 | `turfClass`, `turfButtonClass` | A dark green contour band and the main action on it |
 | `PageSection`, `Subheading` | Home-page sections; headings inside case studies |
 | `StatRow` | Results as large figures under rules |
-| `RuledColumns` | Short titled points side by side; `ordered` for steps |
+| `RuledColumns` | Short titled points side by side |
 
 The contour lines are `public/images/contours.svg`, drawn by `scripts/contours.py`.
 
 A project appears on the home page when it has a `home` entry in `data.ts`: with an image it becomes a large feature, without one it becomes a row.
+
+Case studies run in this order: what it is, results on the green band, the thing itself, problem and solution, impact, how it works, then the collapsed full story. Each kind of content has its own shape, so pages differ as their content does.
 
 ## Motion
 

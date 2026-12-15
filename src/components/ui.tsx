@@ -60,7 +60,7 @@ export function Subheading({ children }: { children: ReactNode }) {
   return <h2 className="type-title text-2xl sm:text-3xl">{children}</h2>;
 }
 
-/** A row of large results, separated by rules. Text between ~~tildes~~ is struck through. */
+/** A row of large results for a dark green band, separated by rules. Text between ~~tildes~~ is struck through. */
 export function StatRow({ stats }: { stats: { value: string; label: string }[] }) {
   return (
     <dl
@@ -69,7 +69,7 @@ export function StatRow({ stats }: { stats: { value: string; label: string }[] }
       }`}
     >
       {stats.map((stat) => (
-        <div key={stat.label} className="border-t-2 border-foreground pt-4">
+        <div key={stat.label} className="border-t-2 border-current pt-4">
           <dt className="sr-only">{stat.label.replace(/~~.+?~~\s*/g, "")}</dt>
           <dd>
             {/* Some values are words ("Mizuno, TaylorMade"), so these may wrap. */}
@@ -87,7 +87,7 @@ export function StatRow({ stats }: { stats: { value: string; label: string }[] }
 function WithStrike({ text }: { text: string }) {
   return text.split(/~~(.+?)~~/).map((part, i) =>
     i % 2 === 1 ? (
-      <s key={i} className="decoration-action decoration-2">
+      <s key={i} className="decoration-flag decoration-2">
         {part}
       </s>
     ) : (
@@ -96,32 +96,20 @@ function WithStrike({ text }: { text: string }) {
   );
 }
 
-/** Short titled points side by side, each under a rule. Pass ordered for steps. */
-export function RuledColumns({
-  items,
-  ordered = false,
-}: {
-  items: { title: string; detail: string }[];
-  ordered?: boolean;
-}) {
-  const List = ordered ? "ol" : "ul";
+/** Short titled points side by side, each under a rule. */
+export function RuledColumns({ items }: { items: { title: string; detail: string }[] }) {
   return (
-    <List
+    <ul
       className={`grid gap-x-8 gap-y-6 ${
         items.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
       }`}
     >
-      {items.map((item, i) => (
+      {items.map((item) => (
         <li key={item.title} className="border-t border-rule pt-4">
-          {ordered && (
-            <span aria-hidden="true" className="type-figure mb-3 block text-4xl text-accent">
-              {i + 1}
-            </span>
-          )}
           <p className="type-title text-lg">{item.title}</p>
           <p className="mt-2 leading-relaxed text-foreground/90">{item.detail}</p>
         </li>
       ))}
-    </List>
+    </ul>
   );
 }
