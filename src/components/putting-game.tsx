@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClass, linkClass } from "./ui";
 
 // A tiny three-hole putting game. Physics runs in logical course units (600 × 400);
 // the canvas is half that resolution and scaled up with pixelated rendering for a retro look.
@@ -264,6 +265,7 @@ function readColors() {
     accent: read("--accent"),
     muted: read("--muted"),
     foreground: read("--foreground"),
+    flag: read("--flag"),
   };
 }
 
@@ -310,7 +312,7 @@ function draw(ctx: CanvasRenderingContext2D, game: Game) {
   ctx.stroke();
   ctx.fillStyle = c.muted;
   ctx.fillRect(hole.cup.x - 1, hole.cup.y - 46, 2, 46);
-  ctx.fillStyle = c.accent;
+  ctx.fillStyle = c.flag;
   ctx.beginPath();
   ctx.moveTo(hole.cup.x + 1, hole.cup.y - 46);
   ctx.lineTo(hole.cup.x + 24, hole.cup.y - 39);
@@ -381,7 +383,7 @@ function ScoreMark({ strokes, par }: { strokes: number; par: number }) {
 function Scorecard({ scores }: { scores: number[] }) {
   const total = scores.reduce((sum, s) => sum + s, 0);
   return (
-    <table className="w-full font-mono text-xs">
+    <table className="w-full text-sm tabular-nums">
       <thead className="text-muted">
         <tr>
           <th className="py-1 text-left font-medium">Hole</th>
@@ -569,14 +571,15 @@ export function PuttingGame({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
       aria-labelledby="putting-game-title"
-      className="m-auto w-[min(640px,calc(100vw-32px))] max-w-none rounded-2xl border border-border bg-surface p-4 text-foreground shadow-2xl backdrop:bg-black/60 sm:p-6"
+      // Narrower on short screens, so the green and the instructions fit without scrolling.
+      className="m-auto w-[min(40rem,calc(100vw-2rem),max(20rem,calc((100dvh-21.5rem)*1.5+3rem)))] max-w-none border-t-8 border-turf bg-background p-4 text-foreground backdrop:bg-black/60 sm:p-6"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 id="putting-game-title" className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">
-            ⛳ Fancy a round?
+          <h2 id="putting-game-title" className="type-title text-2xl">
+            Fancy a round?
           </h2>
-          <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
+          <p className="mt-1 text-sm text-muted">
             {finished
               ? "Final scorecard"
               : `Hole ${hole + 1}/${HOLES.length} · ${current.name} · Par ${current.par} · Strokes ${strokes}`}
@@ -585,7 +588,7 @@ export function PuttingGame({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
-          className="rounded-full border border-border px-3 py-1 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
+          className={`${linkClass} -mt-1.5`}
         >
           Close
         </button>
@@ -603,16 +606,16 @@ export function PuttingGame({ onClose }: { onClose: () => void }) {
         onPointerUp={onPointerUp}
         onPointerCancel={() => (gameRef.current.pull = null)}
         onKeyDown={onKeyDown}
-        className={`mt-4 h-auto w-full cursor-crosshair touch-none select-none rounded-lg [image-rendering:pixelated] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${finished ? "hidden" : "block"}`}
+        className={`mt-4 h-auto w-full cursor-crosshair touch-none select-none [image-rendering:pixelated] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${finished ? "hidden" : "block"}`}
       />
 
       {finished ? (
-        <div className="mt-4 rounded-lg border border-border bg-accent-soft px-4 py-8 text-center sm:px-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">Round complete</p>
-          <p aria-live="polite" className="mt-2 text-2xl font-semibold tracking-tight">
+        <div className="mt-4 bg-band px-4 py-8 text-center sm:px-10">
+          <p className="text-sm text-muted">Round complete</p>
+          <p aria-live="polite" className="type-title mt-1 text-3xl">
             Thanks for playing!
           </p>
-          <p className="mt-2 font-mono text-sm font-semibold text-accent">
+          <p className="mt-2 font-bold text-accent">
             {total} strokes · {toParWords(total)}
             {newBest && " · New personal best!"}
           </p>
@@ -623,38 +626,38 @@ export function PuttingGame({ onClose }: { onClose: () => void }) {
             Thanks for stopping by. If you&apos;d like to talk product, program delivery, or golf, I&apos;d love to
             hear from you.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
             <button
               type="button"
               autoFocus
               onClick={playAgain}
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+              className={`${buttonClass} cursor-pointer`}
             >
               Play again
             </button>
             <a
               href="#contact"
               onClick={() => dialogRef.current?.close()}
-              className="rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+              className={linkClass}
             >
               Get in touch
             </a>
           </div>
           {best !== null && !newBest && (
-            <p className="mt-4 font-mono text-xs text-muted">
+            <p className="mt-4 text-sm text-muted">
               Your best: {best} ({toPar(best)})
             </p>
           )}
         </div>
       ) : (
         <>
-          <p aria-live="polite" className="mt-3 min-h-5 font-mono text-sm font-semibold text-accent">
+          <p aria-live="polite" className="mt-3 min-h-6 font-bold text-accent">
             {message}
           </p>
           <div className="mt-2">
             <Scorecard scores={scores} />
           </div>
-          <p className="mt-4 text-xs text-muted">
+          <p className="mt-4 text-sm text-muted">
             Drag back and release to putt. Keys: ← → aim, ↑ ↓ power, Space to putt.
             {best !== null && ` Best: ${best} (${toPar(best)}).`}
           </p>
