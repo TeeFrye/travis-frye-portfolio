@@ -17,13 +17,13 @@ I've spent over a decade in product, program, and project roles across insurance
 
 ## Features
 
-- Home page with hero, about, experience, projects, and "how this site was built"
+- Home page with hero, projects, experience, about, and contact
 - A case-study page for each project (`/projects/<slug>`), generated at build time from one data file
 - Case-study sections built from paragraphs, tables, highlight lists, callouts, and screenshots
 - Light/dark theme toggle (follows system preference, remembered across visits)
 - Responsive nav with a mobile menu
 - Downloadable resume PDF
-- A hidden three-hole putting game in the hero (also reachable from the ⛳ in the nav)
+- A hidden three-hole putting game in the hero (also reachable from the flag in the menu)
 - Privacy-friendly page analytics via Vercel Analytics
 
 ## Stack

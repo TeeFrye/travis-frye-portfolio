@@ -2,21 +2,28 @@ import { HomeLink } from "./home-link";
 import { MobileMenu } from "./mobile-menu";
 import { PlayGolfButton, PuttingGameHost } from "./putting-green";
 import { ThemeToggle } from "./theme-toggle";
-import { linkClass, pageClass } from "./ui";
+import { pageClass } from "./ui";
 
 const links = [
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
+  // The footer is on every page, so this stays put instead of going home.
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-background">
-      <div className={`${pageClass} flex h-16 items-center justify-between`}>
-        <HomeLink className="type-title inline-flex min-h-11 items-center text-lg">Travis Frye</HomeLink>
-        <nav className="hidden items-center gap-2 md:flex">
+      <a
+        href="#main"
+        className="sr-only bg-action font-bold text-action-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:px-5 focus:py-3"
+      >
+        Skip to content
+      </a>
+      <div className={`${pageClass} flex h-16 items-center gap-1`}>
+        <HomeLink className="type-title mr-auto inline-flex min-h-11 items-center text-lg">Travis Frye</HomeLink>
+        <nav aria-label="Main" className="hidden items-center md:flex">
           {links.map((link) => (
             <a
               key={link.href}
@@ -26,18 +33,10 @@ export function Nav() {
               {link.label}
             </a>
           ))}
-          <PlayGolfButton className="cursor-pointer text-base leading-none transition-transform hover:scale-125" />
         </nav>
-        <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            className={`${linkClass} max-sm:hidden`}
-          >
-            Get in touch
-          </a>
-          <ThemeToggle />
-          <MobileMenu links={links} />
-        </div>
+        <PlayGolfButton className="hidden h-11 w-11 cursor-pointer items-center justify-center transition-colors hover:text-action md:flex" />
+        <ThemeToggle />
+        <MobileMenu links={links} />
       </div>
       <PuttingGameHost />
     </header>

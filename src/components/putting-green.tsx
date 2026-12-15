@@ -49,6 +49,15 @@ export function PuttingGreen() {
   );
 }
 
+export function FlagIcon() {
+  return (
+    <svg width="18" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 22V2M1 22h12" />
+      <path d="M5 3l12 4.5L5 12z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function PlayGolfButton({ className }: { className?: string }) {
   return (
     <button
@@ -58,7 +67,7 @@ export function PlayGolfButton({ className }: { className?: string }) {
       title="Fancy a round?"
       className={className}
     >
-      ⛳
+      <FlagIcon />
     </button>
   );
 }

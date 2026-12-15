@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <>
       <Nav />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {caseStudy.brief ? (
           <BriefArticle project={project} brief={caseStudy.brief} />
         ) : (

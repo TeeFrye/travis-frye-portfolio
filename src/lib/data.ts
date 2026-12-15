@@ -625,7 +625,7 @@ export const projects: Project[] = [
           items: [
             { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
             { label: "Mobile-first navigation", detail: "A dedicated mobile menu, and LinkedIn links that open in the native app on phones." },
-            { label: "A hidden putting game", detail: "Tap the green in the hero (or the ⛳ in the nav) for a three-hole round. Its code only downloads when someone opens it." },
+            { label: "A hidden putting game", detail: "Tap the green in the hero (or the flag in the menu) for a three-hole round. Its code only downloads when someone opens it." },
             { label: "Case-study pages", detail: "Each project gets its own page, generated at build time from one data file." },
           ],
         },
@@ -649,7 +649,7 @@ export const projects: Project[] = [
         { label: "Role", value: "Builder and launch owner" },
         { label: "Client", value: "MJ Custom Clubs, Indianapolis" },
         { label: "Built with", value: "Claude Code · Next.js · Tailwind CSS · Vercel" },
-        { label: "Status", value: "Full site live; shop soft-opens November 2026" },
+        { label: "Status", value: "Full site live; shop now open" },
       ],
       brief: {
         headline:

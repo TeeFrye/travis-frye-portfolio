@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { openPuttingGame } from "./putting-green";
-import { linkClass, pageClass } from "./ui";
+import { useEffect, useRef, useState } from "react";
+import { FlagIcon, openPuttingGame } from "./putting-green";
+import { pageClass } from "./ui";
 
 type Link = { href: string; label: string };
 
 export function MobileMenu({ links }: { links: Link[] }) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
     }
     // Close if the viewport grows past the breakpoint where the inline nav shows.
     const desktop = window.matchMedia("(min-width: 768px)");
@@ -32,6 +35,7 @@ export function MobileMenu({ links }: { links: Link[] }) {
   return (
     <div className="md:hidden">
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -58,6 +62,7 @@ export function MobileMenu({ links }: { links: Link[] }) {
           />
           <nav
             id="mobile-menu"
+            aria-label="Main"
             className="relative border-b border-rule bg-background"
           >
             <ul className={`${pageClass} flex flex-col py-2`}>
@@ -79,21 +84,13 @@ export function MobileMenu({ links }: { links: Link[] }) {
                     setOpen(false);
                     openPuttingGame();
                   }}
-                  className="block w-full cursor-pointer py-3 text-left text-lg font-medium underline-offset-4 hover:underline"
+                  className="flex w-full cursor-pointer items-center gap-3 py-3 text-left text-lg font-medium underline-offset-4 hover:underline"
                 >
-                  ⛳ Play a round
+                  <FlagIcon />
+                  Play a round
                 </button>
               </li>
             </ul>
-            <div className={`${pageClass} pb-4 sm:hidden`}>
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className={linkClass}
-              >
-                Get in touch
-              </a>
-            </div>
           </nav>
         </div>
       )}
