@@ -62,7 +62,7 @@ Case studies run in this order: what it is, results on the green band, the thing
 
 ## Motion
 
-One opening moment: a slow putt (about 12 seconds) rolls past the three results and drops. It starts when the green is on screen. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
+One opening moment: a slow putt (about 12 seconds) rolls past the three results and drops. It starts when the green is on screen and plays once. It has no pause control, by choice. After that, only small hover and focus feedback. Everything respects reduced-motion settings.
 
 ## Content rules
 

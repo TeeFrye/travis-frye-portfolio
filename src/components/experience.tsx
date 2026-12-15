@@ -34,7 +34,7 @@ export function Experience() {
               </span>
               <span
                 aria-hidden="true"
-                className="text-center text-3xl leading-none font-light transition-transform group-open:rotate-45 max-md:order-3 motion-reduce:transition-none"
+                className="text-center text-3xl leading-none font-light transition-transform motion-reduce:transition-none group-open:rotate-45 max-md:order-3 motion-reduce:transition-none"
               >
                 +
               </span>

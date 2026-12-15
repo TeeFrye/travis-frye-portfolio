@@ -12,6 +12,7 @@ This is Travis Frye's job-search portfolio. The readers are hiring managers and 
 
 - **Live site:** https://www.travisfrye.dev (the bare `travisfrye.dev` redirects to `www`; `travis-frye-portfolio.vercel.app` also still serves it). Every push to `main` deploys to production on Vercel. The canonical URL is `siteUrl` in `src/lib/data.ts`, used by metadata, the sitemap, and robots.
 - **Content:** nearly all copy is in `src/lib/data.ts` (profile, experience, skills, projects). Prefer editing data over components.
+- **Design system:** `DESIGN.md` covers color, type, layout, motion, shared components, and content rules. Read it before any visual change, and update it when a design decision changes.
 - **Case studies:** `projects[].caseStudy.sections[]` render in `src/app/projects/[slug]/page.tsx`. A section can have `paragraphs`, `items`, `table`, `image` (`src`, `alt`, `width`, `height`, optional `caption`), and `callout` (labeled "Problem statement" unless `calloutLabel` is set).
 - **Resume PDF:** `public/TravisFryeResume.pdf` should match the experience in `data.ts`. The phone number was removed on purpose; don't add it back.
 - **Related repo:** the Family Week Ahead case study describes [TeeFrye/family-week-ahead](https://github.com/TeeFrye/family-week-ahead). Its live results come from the Sunday "Week Ahead" emails, so check those when updating its numbers.

@@ -54,7 +54,7 @@ export function PuttingGreen() {
       ref={ref}
       type="button"
       onClick={openPuttingGame}
-      aria-label="Play a three-hole putting game"
+      aria-label="Fancy a round? Tap the green to play a three-hole putting game"
       className={`group block w-full cursor-pointer pb-5 text-left ${rolling ? "putt-rolling" : ""}`}
     >
       <GolfPutt />

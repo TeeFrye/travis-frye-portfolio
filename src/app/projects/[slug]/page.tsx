@@ -254,7 +254,7 @@ function BriefArticle({ project, brief }: { project: Project; brief: CaseStudyBr
                   <h3 className="type-title text-lg">{section.heading}</h3>
                   <span
                     aria-hidden="true"
-                    className="text-3xl leading-none font-light transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    className="text-3xl leading-none font-light transition-transform motion-reduce:transition-none group-open:rotate-45 motion-reduce:transition-none"
                   >
                     +
                   </span>

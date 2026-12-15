@@ -677,6 +677,14 @@ export const projects: Project[] = [
           ],
         },
         {
+          heading: "The redesign",
+          paragraphs: [
+            "I set the design principles first, then had Claude Code audit the site and propose three directions. I picked one, reviewed a mockup before any code changed, and approved the work phase by phase.",
+            "The audit's biggest finding was that my best work was buried. On a desktop screen, projects used to start about 3,770 pixels down the home page. Now they start at about 900.",
+            "The redesign also produced a design system, written down in a DESIGN.md file in the repo. It covers color, type, layout, motion, shared components, and content rules. It guides future additions and iterations, so whatever I build next starts from the same decisions.",
+          ],
+        },
+        {
           heading: "Details worth a look",
           items: [
             { label: "Light and dark themes", detail: "Follows your system setting, with a toggle that remembers your choice." },
