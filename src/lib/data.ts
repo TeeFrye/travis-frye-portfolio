@@ -393,7 +393,8 @@ export const projects: Project[] = [
           items: [
             { label: "My pass bar missed something", detail: "It didn't cover event times. Sonnet passed while getting 16 times wrong, and a briefing that flags schedule conflicts depends on the right time." },
             { label: "Part of the problem may be my prompt", detail: "It says to copy times as written, but also asks for a standard time format. Both models handled AM and PM inconsistently." },
-            { label: "What the test can't prove", detail: "It's a small sample, and the pages had already been used to develop the prompt. Opus also drafted the answer key, which I then checked against the paper calendar, and Opus did the scoring. That could tilt the results its way." },
+            { label: "The new page went well", detail: "I know the December page wasn't used to develop the prompt. Both models got every date and time on it right, in all three runs." },
+            { label: "What the test can't prove", detail: "It's a small sample, and December is the only page I'm sure was new to the prompt. Opus also drafted the answer key, which I then checked against the paper calendar, and Opus did the scoring. That could tilt the results its way." },
           ],
           calloutLabel: "Where this stands",
           callout:
@@ -425,12 +426,11 @@ export const projects: Project[] = [
             "The first test answered one question and raised several more. Here's what I plan to do next, in order.",
           ],
           items: [
-            { label: "1. Recheck the answer key", detail: "Some of the time errors come from a time written between two entries. I want to confirm which entry it belongs to before I blame the model." },
-            { label: "2. Fix how the prompt handles times", detail: "Keep the time exactly as written, return a standard version next to it, and flag it when AM or PM isn't clear." },
-            { label: "3. Raise the pass bar", detail: "Keep the first three rules and add one: at least 95% of written times correct and attached to the right event." },
-            { label: "4. Retest on pages the prompt has never seen", detail: "I'll write the answer key myself, without AI, then run the old and new prompts on both models." },
-            { label: "5. Choose the model", detail: "Weigh accuracy against cost, and write down the reason this time." },
-            { label: "6. Test the whole briefing", detail: "So far I've only scored reading the calendar. Next is whether the agent matches events across sources, catches real conflicts, and creates Add links with the right date and time." },
+            { label: "1. Fix how the prompt handles times", detail: "Keep the time exactly as written, return a standard version next to it, and flag it when AM or PM isn't clear." },
+            { label: "2. Raise the pass bar", detail: "Keep the first three rules and add one: at least 95% of written times correct and attached to the right event." },
+            { label: "3. Retest on more new pages", detail: "I'll pick pages the prompt has never seen, write the answer key myself without AI, then run the old and new prompts on both models." },
+            { label: "4. Choose the model", detail: "Weigh accuracy against cost, and write down the reason this time." },
+            { label: "5. Test the whole briefing", detail: "So far I've only scored reading the calendar. Next is whether the agent matches events across sources, catches real conflicts, and creates Add links with the right date and time." },
           ],
         },
       ],
