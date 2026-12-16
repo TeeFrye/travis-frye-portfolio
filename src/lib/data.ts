@@ -523,15 +523,15 @@ export const projects: Project[] = [
     title: "MJ Custom Clubs",
     tag: "Client Project",
     summary:
-      "A friend was opening a custom golf club fitting shop and was stuck standing up a site himself. I built the site to his design and had it live two months before the doors opened, early enough to help him bring manufacturers like Mizuno and TaylorMade on board.",
+      "A friend was opening a custom golf club fitting shop and was stuck standing up a site himself. I built the site to his design and had it live two months before the doors opened. It helped him land Mizuno, TaylorMade, PXG, PING, and Srixon.",
     shareSummary:
-      "A friend's golf fitting shop, online two months before opening day. The site helped him land manufacturers like Mizuno and TaylorMade.",
+      "A friend's golf fitting shop, online two months before opening. The site helped him land Mizuno, TaylorMade, PXG, PING, and Srixon.",
     url: "https://mjcustomclubs.com/",
     linkLabel: "View live site",
-    home: { blurb: "A friend's golf fitting shop, online two months before opening day." },
+    home: { blurb: "A friend's golf fitting shop, online two months before opening. The site helped him land Mizuno, TaylorMade, PXG, PING, and Srixon." },
     caseStudy: {
       lede:
-        "A friend was striking out on his own, opening a custom golf club fitting shop in November 2026, and was stuck trying to stand up a site himself. He drove the design and layout; I built and launched it two months before opening day so he could focus on the shop, and the site ended up helping him land equipment manufacturers for his lineup.",
+        "A friend was striking out on his own, opening a custom golf club fitting shop in November 2026, and was stuck trying to stand up a site himself. He drove the design and layout; I built and launched it two months before opening day so he could focus on the shop, and the site ended up helping him land most of the equipment manufacturers in his lineup.",
       facts: [
         { label: "Role", value: "Builder and launch owner" },
         { label: "Client", value: "MJ Custom Clubs, Indianapolis" },
@@ -540,18 +540,18 @@ export const projects: Project[] = [
       ],
       brief: {
         headline:
-          "A friend's golf fitting shop, online two months before opening day. The site gave him credibility with manufacturers like Mizuno and TaylorMade before the doors opened.",
+          "A friend's golf fitting shop, online two months before opening day. The site helped him land five major manufacturers, some of the biggest names in golf.",
         stats: [
+          { value: "5 brands", label: "secured with the site's help: Mizuno, TaylorMade, PXG, PING, and Srixon" },
           { value: "2 months", label: "online before the shop opened its doors" },
           { value: "5 pages", label: "full site with services, pricing, and a Founders Club offer" },
-          { value: "Mizuno, TaylorMade", label: "among the manufacturers he pitched with the site behind him" },
         ],
         problem:
-          "He was opening his own shop and stuck standing up a site himself. With no storefront yet, he needed to look real to customers and to the brands he wanted to carry.",
+          "He was opening his own shop and stuck standing up a site himself. With no storefront yet, he needed to look real to customers, and to manufacturers, most of whom asked for a website before sending an account application.",
         solution:
           "He owned the design and content; I owned the build and launch. A coming-soon page went live first, with the full site built underneath and switched on ahead of opening.",
         impact:
-          "He told me the site helped him move quicker with manufacturers, and golfers could find the shop and ask about the Founders Club before opening day.",
+          "Most manufacturers asked for his website before they would send an account application. Having it up before opening helped him secure Mizuno, TaylorMade, PXG, PING, and Srixon, and golfers could find the shop and ask about the Founders Club before opening day.",
         flow: [
           { label: "His direction", detail: "Design, layout, and content decided by the owner" },
           { label: "My build", detail: "Next.js site, domain, search setup, link previews, analytics" },
@@ -599,12 +599,12 @@ export const projects: Project[] = [
         {
           heading: "The impact",
           paragraphs: [
-            "Having the site live two months before the physical store opened its doors mattered more than either of us expected. While he was pitching equipment manufacturers to carry their lines, including Mizuno, TaylorMade, and others, the site gave him another layer of proof that the business was real and serious.",
-            "He told me it helped him move quicker with those manufacturers. A new shop with no storefront yet is an easier yes when there's a polished, professional site to point to.",
+            "Having the site live two months before the physical store opened its doors mattered more than either of us expected. To carry a manufacturer's clubs, a shop needs an account. He told me most of them asked for his website before they would even send an application.",
+            "He confirmed the site helped him land most, if not all, of his manufacturers, including Mizuno, TaylorMade, PXG, PING, and Srixon. With no storefront yet, the site was his proof that the business was real and serious.",
             "It also built early demand. During the coming-soon stretch, golfers could already find the shop, see the Founders Club offer, and reach out about it before opening day. He said that early interest was crucial during the startup phase.",
           ],
           callout:
-            "The site was working before the doors opened: earning credibility with the brands he needed on his shelves, and building a list of Founders Club prospects.",
+            "The site was working before the doors opened: helping him land the brands he needed on his shelves, and building a list of Founders Club prospects.",
         },
         {
           heading: "What's next",
