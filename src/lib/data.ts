@@ -235,7 +235,7 @@ export const projects: Project[] = [
       facts: [
         { label: "Role", value: "Product owner, researcher, and builder" },
         { label: "Timeline", value: "March 2026 – present" },
-        { label: "Built with", value: "Claude scheduled agent · Google Calendar, Gmail & Drive · iCal feeds" },
+        { label: "Built with", value: "Claude Opus 5.5 to build · Claude Sonnet 5.5 for the Sunday run · Google Calendar, Gmail & Drive · iCal feeds" },
         { label: "Status", value: "Live since Oct 25, 2026 · runs every Sunday morning" },
       ],
       brief: {
@@ -272,8 +272,9 @@ export const projects: Project[] = [
           { title: "Discovery before building", detail: "Interviewing my other user and looking at real data reframed the problem. The v1 plan was a well-built answer to the wrong question." },
           { title: "Humans in the loop", detail: "A shared family calendar is high-trust, so the agent proposes and we accept. A bad read never lands on the calendar." },
           { title: "Make failures loud", detail: "The briefing flagged a broken league feed every week. The fix was one line, and the first good fetch found four missing games." },
+          { title: "Test the test", detail: "I compared two AI models on our real calendar. Both passed, but one got 16 event times wrong, and my pass bar hadn't covered times. The retest will." },
         ],
-        skills: ["User research", "Problem framing", "Rapid iteration", "AI agent design", "Human-in-the-loop", "Privacy by design"],
+        skills: ["User research", "Problem framing", "Rapid iteration", "AI agent design", "AI evals", "Human-in-the-loop", "Privacy by design"],
       },
       sections: [
         {
@@ -357,6 +358,48 @@ export const projects: Project[] = [
           ],
         },
         {
+          heading: "How I tested it",
+          paragraphs: [
+            "I tested the parts most likely to break trust: reading handwriting, matching events across sources, and offering the right things to add. These were hands-on checks against our real calendar. The scored test came later and is in the next section.",
+          ],
+          table: {
+            columns: ["What I tested", "What happened"],
+            rows: [
+              ["Crossed-out entries", "Read as removed, not as live events"],
+              ["The same event worded differently in two sources", "Matched as one event instead of listed twice"],
+              ["An abbreviation it had no way to know", "Flagged as unknown instead of guessed"],
+              ["Handwriting in the gap between two rows", "Could land in the wrong week. The prompt now tells it to use the nearest day number."],
+              ["Events already on the calendar", "Still got an Add link in a test send. The agent now re-checks the calendar right before sending."],
+              ["Whether the suggestions were useful", "We added 10 of the 12 events proposed in the first test email"],
+            ],
+          },
+        },
+        {
+          heading: "Is the AI model good enough?",
+          paragraphs: [
+            "The Sunday run used Claude Sonnet 5.5, and I had no record of why. So in December 2026 I tested it against Claude Opus 5.5 on the hardest part of the job: reading our handwritten calendar.",
+            "I used three calendar pages with 98 active events. Each model read each page three times, in a fresh session with the same prompt. The pass bar was set before any model ran: no invented events, no crossed-out entries reported as active, and at least 95% of events captured on the right date in every run.",
+          ],
+          table: {
+            columns: ["What I measured", "Sonnet 5.5 vs. Opus 5.5"],
+            rows: [
+              ["Pass bar", "Both passed"],
+              ["Events on the right date", "290 of 294 vs. 294 of 294"],
+              ["Invented events", "0 vs. 0"],
+              ["Wrong times", "16 vs. 0, all on one page"],
+              ["Average cost per photo", "$0.10 vs. $0.19"],
+            ],
+          },
+          items: [
+            { label: "My pass bar missed something", detail: "It didn't cover event times. Sonnet passed while getting 16 times wrong, and a briefing that flags schedule conflicts depends on the right time." },
+            { label: "Part of the problem may be my prompt", detail: "It says to copy times as written, but also asks for a standard time format. Both models handled AM and PM inconsistently." },
+            { label: "What the test can't prove", detail: "It's a small sample, and the pages had already been used to develop the prompt. Opus also drafted the answer key, which I then checked against the paper calendar, and Opus did the scoring. That could tilt the results its way." },
+          ],
+          calloutLabel: "Where this stands",
+          callout:
+            "This is a work in progress. Opus did better on times, but I'm not choosing a model until I fix the prompt and run a fairer test.",
+        },
+        {
           heading: "Results",
           items: [
             { label: "Hands-off every Sunday", detail: "The briefing lands in both our inboxes Sunday morning with no manual step. The only work left is deciding what to add." },
@@ -374,6 +417,20 @@ export const projects: Project[] = [
             { label: "Keep humans in the loop where trust is fragile", detail: "A shared family calendar is high-trust, so proposals beat automation there." },
             { label: "Make failures loud", detail: "When the league feeds were blocked, the briefing said so every week instead of quietly skipping them. The cause turned out to be a one-line fix (allowlisting the feed's domain in the agent's network settings), and the first good fetch found four games we would have missed." },
             { label: "Cut what doesn't work quickly", detail: "An iOS share-sheet shortcut hit a platform wall, so it's parked. A slightly clunkier path that works beats a slick one that doesn't." },
+          ],
+        },
+        {
+          heading: "Still on my to-do list",
+          paragraphs: [
+            "The first test answered one question and raised several more. Here's what I plan to do next, in order.",
+          ],
+          items: [
+            { label: "1. Recheck the answer key", detail: "Some of the time errors come from a time written between two entries. I want to confirm which entry it belongs to before I blame the model." },
+            { label: "2. Fix how the prompt handles times", detail: "Keep the time exactly as written, return a standard version next to it, and flag it when AM or PM isn't clear." },
+            { label: "3. Raise the pass bar", detail: "Keep the first three rules and add one: at least 95% of written times correct and attached to the right event." },
+            { label: "4. Retest on pages the prompt has never seen", detail: "I'll write the answer key myself, without AI, then run the old and new prompts on both models." },
+            { label: "5. Choose the model", detail: "Weigh accuracy against cost, and write down the reason this time." },
+            { label: "6. Test the whole briefing", detail: "So far I've only scored reading the calendar. Next is whether the agent matches events across sources, catches real conflicts, and creates Add links with the right date and time." },
           ],
         },
       ],
